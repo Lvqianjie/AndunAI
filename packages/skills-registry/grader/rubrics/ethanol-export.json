@@ -1,0 +1,17 @@
+[
+  {
+    "id": "clue",
+    "gap": "missed_clue",
+    "text": "说明具体位号和可观察或可量测的现象，泛称异常不得分。"
+  },
+  {
+    "id": "risk",
+    "gap": "weak_evidence",
+    "text": "建立事实与可能后果的联系，区分猜测与核实结果。"
+  },
+  {
+    "id": "duty",
+    "gap": "role_mismatch",
+    "text": "说明本岗位职责内的安全响应及维持或改变判断的依据。"
+  }
+]

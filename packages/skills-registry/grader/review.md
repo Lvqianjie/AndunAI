@@ -1,0 +1,1 @@
+只评当前一项。学生原话以 answers 数组为准。位号必须出现在学生自己的原话里，不能从 tags 中补全。hit 必须逐字引用一段提交原文，不能引用系统字段、信号或讲义。缺项为 miss，资料有矛盾时为 uncertain。只返回 JSON，包含 rubric_item_id、verdict、quote、confidence（0 到 1）、reason 和 refs（仅使用给定的条款 ID 数组）。理由限二十字。无需引用条款时 refs 为空数组。不在理由中输出标准编号。

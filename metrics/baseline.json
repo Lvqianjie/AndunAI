@@ -1,0 +1,8 @@
+{
+  "status": "verified_offline",
+  "metrics": {
+    "exam_kb_guard": 1,
+    "quote_guard": 1,
+    "redline_rule_engine": 1
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a222e">
+<title>乙醇外输泵区 · 化工安全情境实训 V1.1</title>
+<link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js","three/addons/":"/vendor/examples/jsm/"}}</script>
+<link rel="stylesheet" href="src/upgrade.css">
+</head>
+<body style="margin:0;background:#0e1e29">
+<canvas id="view" role="img" aria-label="交互式三维实训环境"></canvas>
+<main id="shell"></main>
+<div id="overlay"></div>
+<div id="dialog"></div>
+<div id="toast" role="status"></div>
+<div id="boot" style="position:fixed;inset:0;z-index:200;background:#0c202d;color:#d6e6eb;display:grid;place-items:center;text-align:center;font:16px Microsoft YaHei,sans-serif"><div><img src="/assets/mark.svg" width="52"><h3>乙醇外输泵区</h3><span id="status">正在准备三维场景…</span></div></div>
+<script>
+if(location.protocol==='file:') document.querySelector('#status').textContent='请双击项目目录下的「启动实训.cmd」，由本地服务打开实训。'
+addEventListener('error',e=>{const el=document.querySelector('#status');if(el&&location.protocol!=='file:') el.textContent='启动遇到问题，请检查浏览器硬件加速。 '+(e.message||'')})
+</script>
+<script type="module" src="src/main.js"></script>
+</body></html>
+

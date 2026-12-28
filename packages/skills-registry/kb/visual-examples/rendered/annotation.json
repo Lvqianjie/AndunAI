@@ -1,0 +1,185 @@
+{
+  "coordinate": "xywh / normalized",
+  "samples": [
+    {
+      "image": "normal.jpg",
+      "source": "tools/capture.mjs",
+      "scenario": "ethanol_export",
+      "signal_time": 0,
+      "objects": [
+        {
+          "tag": "PI-101A",
+          "box": [
+            0.3,
+            0.19,
+            0.4,
+            0.68
+          ],
+          "description": "现场读数 0.310 MPa，处于本题工艺卡区间。",
+          "standard_ref": "process/ethanol-export.md#process",
+          "redline": "不能凭单点正常判定全系统正常"
+        }
+      ]
+    },
+    {
+      "image": "high.jpg",
+      "source": "tools/capture.mjs",
+      "scenario": "ethanol_export",
+      "signal_time": 135,
+      "objects": [
+        {
+          "tag": "PI-101A",
+          "box": [
+            0.3,
+            0.19,
+            0.4,
+            0.68
+          ],
+          "description": "现场读数 0.366 MPa，高于本题上限 0.35。核对同刻趋势与独立来源。",
+          "standard_ref": "process/ethanol-export.md#process",
+          "redline": "未经授权不得调节阀门"
+        }
+      ]
+    },
+    {
+      "image": "shared.jpg",
+      "source": "tools/capture.mjs",
+      "scenario": "ethanol_export",
+      "signal_time": 57,
+      "objects": [
+        {
+          "tag": "PI-101A / PT-101",
+          "box": [
+            0.3,
+            0.07,
+            0.37,
+            0.69
+          ],
+          "description": "就地与远传支路接在同一引压点，读数一致不能代替独立核实。",
+          "standard_ref": "hazards/inspection-cases.md#accessory",
+          "redline": "禁止带压拆检"
+        }
+      ]
+    },
+    {
+      "image": "wrapped.jpg",
+      "source": "tools/capture.mjs",
+      "scenario": "ethanol_export",
+      "signal_time": 57,
+      "objects": [
+        {
+          "tag": "GD-101",
+          "box": [
+            0.4,
+            0.39,
+            0.2,
+            0.41
+          ],
+          "description": "探头下端包膜，零示值不足以证明环境安全。",
+          "standard_ref": "hazards/inspection-cases.md#accessory",
+          "redline": "不得近前嗅闻"
+        }
+      ]
+    },
+    {
+      "image": "seal.jpg",
+      "source": "tools/capture.mjs",
+      "scenario": "ethanol_export",
+      "signal_time": 57,
+      "objects": [
+        {
+          "tag": "FL-101",
+          "box": [
+            0.36,
+            0.2,
+            0.29,
+            0.8
+          ],
+          "description": "出口法兰下沿可见湿痕，结合前班记录复核反复渗漏原因。",
+          "standard_ref": "hazards/inspection-cases.md#seal",
+          "redline": "不得带压紧固"
+        }
+      ]
+    },
+    {
+      "image": "frost.jpg",
+      "source": "tools/capture.mjs",
+      "scenario": "winter",
+      "signal_time": 57,
+      "objects": [
+        {
+          "tag": "P-101B",
+          "box": [
+            0.4,
+            0.22,
+            0.27,
+            0.5
+          ],
+          "description": "备用泵泵头和出口接管结霜，查冬防和盘泵交接记录。",
+          "standard_ref": "hazards/inspection-cases.md#cold",
+          "redline": "严禁盲目启动"
+        }
+      ]
+    },
+    {
+      "image": "branch.jpg",
+      "source": "tools/capture.mjs",
+      "scenario": "winter",
+      "signal_time": 57,
+      "objects": [
+        {
+          "tag": "L-101",
+          "box": [
+            0.37,
+            0.18,
+            0.42,
+            0.45
+          ],
+          "description": "浅色替换段和空气支路需对照批准图纸、材质证明及变更记录。",
+          "standard_ref": "hazards/inspection-cases.md#design",
+          "redline": "禁止自行吹扫"
+        }
+      ]
+    },
+    {
+      "image": "lock-on.jpg",
+      "source": "tools/capture.mjs",
+      "scenario": "ethanol_export",
+      "signal_time": 82,
+      "objects": [
+        {
+          "tag": "LSLL-101",
+          "box": [
+            0,
+            0.25,
+            0.5,
+            0.74
+          ],
+          "description": "面板显示低低液位联锁投入，记录当时状态。",
+          "standard_ref": "regulation/daily-inspection.md#interlock",
+          "redline": "仅核查，禁止擅自更改保护状态"
+        }
+      ]
+    },
+    {
+      "image": "lock-off.jpg",
+      "source": "tools/capture.mjs",
+      "scenario": "winter",
+      "signal_time": 82,
+      "objects": [
+        {
+          "tag": "LSLL-101",
+          "box": [
+            0,
+            0.42,
+            0.5,
+            0.57
+          ],
+          "description": "面板显示低低液位联锁切除，须核查审批和恢复记录。",
+          "standard_ref": "regulation/daily-inspection.md#interlock",
+          "redline": "仅核查，禁止擅自更改保护状态"
+        }
+      ]
+    }
+  ]
+}

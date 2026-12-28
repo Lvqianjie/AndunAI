@@ -1,0 +1,59 @@
+{
+  "coordinate": "xywh / normalized",
+  "samples": [
+    {
+      "image": "pi101a-gauge.jpg",
+      "source": "docs/乙醇外输实训_V1.1/预览/10_A泵_表计.jpg",
+      "objects": [
+        {
+          "tag": "PI-101A",
+          "box": [
+            0.31875,
+            0.23778,
+            0.36181,
+            0.55222
+          ],
+          "description": "红针指示与数显 0.309 MPa 对照，记录原始读数。",
+          "standard_ref": "process/ethanol-export.md#process",
+          "redline": "禁止越过护栏或未经授权操作"
+        }
+      ]
+    },
+    {
+      "image": "dcs-console.jpg",
+      "source": "docs/乙醇外输实训_V1.1/预览/12_中控室.jpg",
+      "objects": [
+        {
+          "tag": "GD-101",
+          "box": [
+            0.59375,
+            0.56111,
+            0.23889,
+            0.21222
+          ],
+          "description": "核查右侧气体检测屏，区分两路读数。",
+          "standard_ref": "process/ethanol-export.md#process",
+          "redline": "禁止越过护栏或未经授权操作"
+        }
+      ]
+    },
+    {
+      "image": "walkdown-route.jpg",
+      "source": "docs/乙醇外输实训_V1.1/预览/03_路线图.jpg",
+      "objects": [
+        {
+          "tag": "LT-101",
+          "box": [
+            0.25764,
+            0.35667,
+            0.07847,
+            0.12667
+          ],
+          "description": "沿越堤梯与罐顶平台路线核查液位。",
+          "standard_ref": "process/ethanol-export.md#process",
+          "redline": "禁止越过护栏或未经授权操作"
+        }
+      ]
+    }
+  ]
+}

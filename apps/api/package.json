@@ -1,0 +1,1 @@
+{"name":"@andun/api","private":true,"type":"module","scripts":{"dev":"tsx src/index.ts"}}

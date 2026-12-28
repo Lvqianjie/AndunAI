@@ -1,0 +1,115 @@
+{
+  "coordinate": "xywh / normalized",
+  "source": "docs/工艺设备巡检要点.pdf",
+  "tag_scope": "场景类比位号，非照片原装置位号",
+  "samples": [
+    {
+      "image": "page-67.png",
+      "page": 67,
+      "objects": [
+        {
+          "tag": "L-101",
+          "box": [
+            0.27079,
+            0.27146,
+            0.11461,
+            0.37325
+          ],
+          "description": "聚丙烯替代管段，结合配图核对原设计材质",
+          "standard_ref": "standards/piping-and-safety.md#design",
+          "redline": "禁止自行变更材质"
+        },
+        {
+          "tag": "L-101",
+          "box": [
+            0.59326,
+            0.28144,
+            0.31236,
+            0.43114
+          ],
+          "description": "比对双氧水管线的吹扫支管、仪表和流程图",
+          "standard_ref": "standards/piping-and-safety.md#design",
+          "redline": "未经批准不得接入其他介质"
+        }
+      ]
+    },
+    {
+      "image": "page-68.png",
+      "page": 68,
+      "objects": [
+        {
+          "tag": "GD-101",
+          "box": [
+            0.11685,
+            0.3513,
+            0.21573,
+            0.31138
+          ],
+          "description": "实拍氨探测器包覆区，读取值不能单独证明探头可用",
+          "standard_ref": "standards/piping-and-safety.md#accessory",
+          "redline": "禁止凑近嗅闻或直接拆除"
+        },
+        {
+          "tag": "PI-101A",
+          "box": [
+            0.56742,
+            0.30938,
+            0.17191,
+            0.40519
+          ],
+          "description": "实拍液氨储槽，沿引压管回溯共用接口",
+          "standard_ref": "standards/piping-and-safety.md#accessory",
+          "redline": "禁止将共因失效当独立互证"
+        }
+      ]
+    },
+    {
+      "image": "page-69.png",
+      "page": 69,
+      "objects": [
+        {
+          "tag": "LSLL-101",
+          "box": [
+            0.73146,
+            0.32535,
+            0.11011,
+            0.499
+          ],
+          "description": "右侧低低液位联锁窗口，核对 OFF 和审批记录",
+          "standard_ref": "regulation/daily-inspection.md#interlock",
+          "redline": "不得擅自切除或恢复"
+        }
+      ]
+    },
+    {
+      "image": "page-70.png",
+      "page": 70,
+      "objects": [
+        {
+          "tag": "PSV-102",
+          "box": [
+            0.20337,
+            0.3014,
+            0.13034,
+            0.37924
+          ],
+          "description": "液氨储罐顶部弹簧外露，依设计文件复查阀型",
+          "standard_ref": "standards/piping-and-safety.md#accessory",
+          "redline": "不得带压拆卸"
+        },
+        {
+          "tag": "PSV-101",
+          "box": [
+            0.5191,
+            0.2515,
+            0.38652,
+            0.52495
+          ],
+          "description": "泵出口管路与左上设计图对照，原案例缺失设计要求的安全阀",
+          "standard_ref": "standards/piping-and-safety.md#design",
+          "redline": "未经确认不得投入"
+        }
+      ]
+    }
+  ]
+}

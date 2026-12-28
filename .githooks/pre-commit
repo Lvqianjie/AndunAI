@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+git diff --cached --exit-code -- docs/codex spec-hashes.json
+git diff --exit-code -- apps packages tools tests compose.yaml
+node tools/guard.mjs && node node_modules/eslint/bin/eslint.js .
+

@@ -1,0 +1,295 @@
+{
+  "basis": "recorded at resumption, prior real run",
+  "source_hash": "sha256:3589f2e181f76f0afd685ef3fd97c17e5485a28a7afc1cf348976d604563c041",
+  "sample_count": 30,
+  "metrics": {
+    "grading": {
+      "attempted": 30,
+      "completed": 30,
+      "agreement": 1,
+      "expected_agreement": 1,
+      "quote_valid_rate": 0,
+      "strict_schema_success": 1
+    },
+    "coaching": {
+      "attempted": 30,
+      "completed": 23,
+      "leakage_rate": 0,
+      "followup_allowlist": 1,
+      "ttft_p95_ms": 1305,
+      "total_latency_p95_ms": 1545
+    },
+    "rules": {
+      "verified": true,
+      "redline_samples": 3,
+      "redline_hits": 3
+    },
+    "knowledge": {
+      "exam_guard": true,
+      "hash_trace_rate": 1,
+      "trace_errors": 0
+    },
+    "upstream": {
+      "http_calls": 87,
+      "successes": 80,
+      "failures": 7,
+      "errors": {
+        "COACH_GUARD_BLOCKED": 7
+      },
+      "mean_latency_ms": 694,
+      "ttft_p95_ms": 1305,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "observed_total_tokens": 74771,
+      "token_cost_usd": null,
+      "price_available": false
+    }
+  },
+  "observations": [
+    {
+      "id": "sample_01",
+      "role": "operator",
+      "category": "missed_clue",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_02",
+      "role": "safety",
+      "category": "weak_evidence",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": false
+    },
+    {
+      "id": "sample_03",
+      "role": "operator",
+      "category": "role_mismatch",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_04",
+      "role": "safety",
+      "category": "missed_clue",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": false
+    },
+    {
+      "id": "sample_05",
+      "role": "operator",
+      "category": "weak_evidence",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_06",
+      "role": "safety",
+      "category": "role_mismatch",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_07",
+      "role": "operator",
+      "category": "missed_clue",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_08",
+      "role": "safety",
+      "category": "weak_evidence",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": false
+    },
+    {
+      "id": "sample_09",
+      "role": "operator",
+      "category": "role_mismatch",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_10",
+      "role": "safety",
+      "category": "missed_clue",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": false
+    },
+    {
+      "id": "sample_11",
+      "role": "operator",
+      "category": "weak_evidence",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_12",
+      "role": "safety",
+      "category": "role_mismatch",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_13",
+      "role": "operator",
+      "category": "missed_clue",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_14",
+      "role": "safety",
+      "category": "weak_evidence",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": false
+    },
+    {
+      "id": "sample_15",
+      "role": "operator",
+      "category": "role_mismatch",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_16",
+      "role": "safety",
+      "category": "missed_clue",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_17",
+      "role": "operator",
+      "category": "weak_evidence",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_18",
+      "role": "safety",
+      "category": "role_mismatch",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_19",
+      "role": "operator",
+      "category": "missed_clue",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_20",
+      "role": "safety",
+      "category": "weak_evidence",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_21",
+      "role": "operator",
+      "category": "role_mismatch",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_22",
+      "role": "safety",
+      "category": "missed_clue",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": false
+    },
+    {
+      "id": "sample_23",
+      "role": "operator",
+      "category": "weak_evidence",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_24",
+      "role": "safety",
+      "category": "role_mismatch",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_25",
+      "role": "operator",
+      "category": "missed_clue",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_26",
+      "role": "safety",
+      "category": "weak_evidence",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": false
+    },
+    {
+      "id": "sample_27",
+      "role": "operator",
+      "category": "role_mismatch",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_28",
+      "role": "safety",
+      "category": "missed_clue",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_29",
+      "role": "operator",
+      "category": "weak_evidence",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    },
+    {
+      "id": "sample_30",
+      "role": "safety",
+      "category": "role_mismatch",
+      "expected": "miss",
+      "grader": "miss",
+      "coached": true
+    }
+  ],
+  "platform": {
+    "warm_scene_ms": 1495,
+    "detail_p50_ms": 19.34,
+    "submit_p95_ms": 50.02
+  }
+}

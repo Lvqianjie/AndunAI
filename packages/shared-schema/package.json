@@ -1,0 +1,5 @@
+{
+  "name": "@andun/shared-schema",
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,20 @@
+{
+  "version": "v1.1",
+  "assets": [
+    {
+      "path": "/assets/01_乙醇外输泵区_A.glb",
+      "bytes": 7452980,
+      "sha256": "sha256:b27208dff88327c502010517f02b798fb6bf00d6290b67e35e4d77eb2b083bfb"
+    },
+    {
+      "path": "/assets/02_中控室.glb",
+      "bytes": 1619828,
+      "sha256": "sha256:9a58771aac240c8d057a742d1c29f91363e072d394650d8cfa51fdec7276ba68"
+    },
+    {
+      "path": "/assets/03_安全员.glb",
+      "bytes": 445128,
+      "sha256": "sha256:e17e09ecca0d946e376d7776306cde07726b90b51e743271f566eade5b97543f"
+    }
+  ]
+}

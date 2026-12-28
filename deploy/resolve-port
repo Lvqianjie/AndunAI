@@ -1,0 +1,10 @@
+set -eu
+case "$1" in
+  5432) service=postgres ;;
+  6379) service=redis ;;
+  9000) service=minio ;;
+  *) exit 1 ;;
+esac
+ip=$(docker inspect "andun_public-$service-1" --format '{{.NetworkSettings.Networks.andun_public_private.IPAddress}}')
+[[ "$ip" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]
+printf 'UPSTREAM=%s:%s\n' "$ip" "$1" > "/run/andun-port-$1.env"

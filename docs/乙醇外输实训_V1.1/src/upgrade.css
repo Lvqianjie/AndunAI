@@ -1,0 +1,121 @@
+[hidden]{display:none!important}
+.routebar{position:absolute;top:139px;right:24px;border-radius:12px;padding:6px}
+.routebar .btn{padding:0 10px;font-size:12px}
+.routebar .btn:first-child{color:#73efd5}
+#walking{width:100%;padding:9px 4px 5px;font-size:12px;color:#8eefd9}
+.seat-hint{position:absolute;z-index:2;transform:translate(-50%,-120%);padding:9px 13px;border:1px solid #73e6d2;background:#062a37e8;color:#eafffb;border-radius:10px;box-shadow:0 6px 22px #02131e80;backdrop-filter:blur(8px);font-size:13px;gap:7px;white-space:nowrap;animation:seatHintIn .24s ease-out}
+.seat-hint:hover{background:#0b4b55;color:white;border-color:#a2fff1}
+.seat-hint-pulse{display:block;width:8px;height:8px;border-radius:50%;background:#55edd2;box-shadow:0 0 0 0 #55edd280;animation:seatPulse 1.7s infinite}
+@keyframes seatPulse{70%{box-shadow:0 0 0 8px #55edd200}100%{box-shadow:0 0 0 0 #55edd200}}
+@keyframes seatHintIn{from{opacity:0;transform:translate(-50%,-105%) scale(.96)}to{opacity:1;transform:translate(-50%,-120%) scale(1)}}
+.routegrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.routegrid button{padding:14px 9px;border:1px solid #c9dedf;border-radius:10px;display:grid;grid-template-columns:auto 1fr auto;gap:1px 10px;text-align:left}
+.routegrid button:hover{border-color:#009687;background:#e2f8ef}
+.routegrid button span{grid-row:1/3;color:#128978;font-family:Consolas}
+.routegrid button small{grid-column:2}
+.routegrid svg{grid-row:1/3;grid-column:3}
+.console{position:absolute;top:50%;left:50%;width:min(94.4vw,163.44vh);height:min(52.79vw,91.4vh);transform:translate(-50%,-50%);
+ display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden;container-type:inline-size;
+ --mute:#a0bccb;--line:#254351;--ink:#dfedf3;--t:#49dbc9;
+ color:#dfedf3;background:#091d2a;box-shadow:0 0 22px #193b5040;font-variant-numeric:tabular-nums}
+.console header,.deskmenu,.console footer{display:flex;align-items:center;gap:.68cqw;padding:0 1.45cqw;white-space:nowrap}
+.console header{height:4.55cqw;background:linear-gradient(110deg,#0f3545,#0e2635);border-bottom:1px solid #315264}
+.mast{display:flex;align-items:center;gap:.74cqw;font-size:1.42cqw}
+.mast span,.syn,.refreshTime{font-size:1.05cqw;color:#aacadb}
+.mast span{font-family:Consolas;padding-right:1.35cqw;border-right:1px solid #456171}
+.syn{display:flex;align-items:center;color:#9ee5d9;padding-left:.65cqw}
+.syn i,.camlist i{width:.57cqw;height:.57cqw;background:#44dfb4;border-radius:100%;margin-right:.65cqw;box-shadow:0 0 8px #3de7b86b}
+.syn .more{color:#b4cdd9}
+.refreshTime{margin-right:.8cqw}.refreshTime b{font:600 1.29cqw Consolas;color:#e9f9ff}
+.console header .ic{height:2.66cqw;width:2.66cqw}
+.console .navlink{font-size:1.11cqw;padding:0 .68cqw;height:2.7cqw}
+.deskmenu{height:4.37cqw;border-bottom:1px solid var(--line);background:#102735}
+.deskmenu button:not(.btn){height:100%;padding:0 1.25cqw;font-size:1.21cqw;color:#99b8c7;border-bottom:3px solid transparent}
+.deskmenu button.active,.deskmenu button:hover:not(.btn){color:#6df4dc;background:#10404a;border-color:#56e4c9}
+.console .btn.sm{height:2.75cqw;font-size:1.07cqw;padding:0 1.03cqw;border-radius:5px}
+.display{padding:1.49cqw 1.94cqw;min-height:0;overflow:auto;scrollbar-color:#407486 #0b2231}
+.console footer{background:#0c3641;border-top:1px solid #1d5758;height:4.34cqw}
+.console footer.hasalarm{background:#54341d;border-color:#875925}
+.statusline{font-size:1.13cqw;color:#88ecda;max-width:54%;white-space:normal;text-align:left}
+.hasalarm .statusline{color:#ffcf89}
+.console footer small{font-size:1.1cqw;color:inherit;margin-right:.87cqw}
+.flowsheet{height:100%;display:grid;grid-template-rows:minmax(0,1fr) 6.22cqw 6.16cqw;gap:.91cqw}
+.process-detail,.readbank,.gds{border:1px solid #284553;border-radius:.55cqw;background:#0f2837}
+.process-detail{display:flex;flex-direction:column;overflow:hidden}
+.plabel{display:flex;align-items:center;gap:1.3cqw;color:#9fbbca;padding:.8cqw 1.36cqw;font-size:1.02cqw;border-bottom:1px solid #234457;background:#133242}
+.plabel b{font-size:1.28cqw;color:#eefaff}.plabel i{flex:1}.plabel .statekey{color:#57e5ba}
+.piping{flex:1;min-height:0;background-color:#0c2331;background-image:linear-gradient(#46849e11 1px,transparent 1px),linear-gradient(90deg,#46849e11 1px,transparent 1px);background-size:1.9cqw 1.9cqw}
+.piping svg{width:100%;height:100%;display:block;fill:#afbfd0;font:600 18px 'Segoe UI','Microsoft Yahei';text-anchor:middle}
+.piping .equip{fill:#f1f8ff;font-size:22px}.piping .datum{fill:#fff;font-size:23px}.piping .sub{fill:#c2d5df}
+@keyframes pumpflow{to{stroke-dashoffset:-34}}
+.flux{animation:pumpflow 2.4s linear infinite}
+@media(prefers-reduced-motion:reduce){.flux{animation:none}}
+.readbank,.gds{display:flex;gap:.82cqw;padding:.59cqw}
+.readbank button,.gds button{flex:1;gap:1cqw;text-align:left;padding:0 1cqw;border:1px solid #2a5264;background:#133445;border-radius:.38cqw}
+.readbank button:hover,.gds button:hover{background:#174355;border-color:#57bfaf}
+.readbtn span,.gds span{font-size:1.25cqw;margin-right:auto;color:#cee3ed}
+.readbtn i{color:#75b2c3;font-style:normal}
+.readbtn b,.gds strong{font:600 2.01cqw Consolas;color:#5ee5ca}
+.readbtn small,.gds small{font-size:1.04cqw;color:#aec7d4;display:block}
+.gds>div{padding:.2cqw 1cqw;align-self:center}.gds b{font-size:1.17cqw}
+.gds button i{width:38%;height:1.18cqw;background:repeating-linear-gradient(90deg,transparent 0,transparent .6cqw,#133445 .6cqw,#133445 .79cqw),linear-gradient(to right,#51daca var(--fill),#36586a var(--fill))}
+.gds .warned{border-color:#b27d4d;background:#453328}.gds .warned strong{color:#ffc479}
+.qualitywarn{color:#ffc676;font-size:1.04cqw}
+.console .callout,.console .message,.console .timebar,.console .chips button{background:#153241;color:#cde8f3;border-color:#2e5165}
+.console .timebar button{color:#99baca}.console .timebar button.active,.console .chips button.active{background:#14595f;color:#a6ffef;border-color:#37beac}
+.console .spark button:hover{background:#1b465c}
+.console .alarmrow{background:#54351d;color:#ffdc9f}
+.console .btn.secondary,.console .btn.dim{background:#144957;border-color:#398582;color:#a4f2df}
+.console .trace .spark{height:6.65cqw}
+.console .trace{padding:.74cqw .25cqw}
+.console .spark button{font-size:1.04cqw}
+.console .trace small,.console .display small{color:#a2bfcd}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) 21cqw;gap:1.5cqw;height:100%}
+.focusview{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;overflow:hidden;border:1px solid #32596a;background:#03101a;border-radius:.5cqw}
+#livefeed{display:block;width:100%;height:100%;object-fit:contain}
+.focusview .downlink{display:grid;place-content:center;color:#ffd192;font-size:1.75cqw}
+.videocap{display:flex;align-items:center;justify-content:space-between;background:#143343;padding:.62cqw 1cqw;font-size:1.1cqw}
+.camlist{display:flex;flex-direction:column;gap:.51cqw;min-height:0}
+.camlist b{font-size:1.25cqw;margin:.34cqw 0 .56cqw}
+.camlist button{font-size:1.16cqw;flex:1;background:#112d3f;justify-content:start;gap:1.33cqw;border:1px solid #21475a;border-radius:.41cqw;padding:0 1.16cqw}
+.camlist button span{font-family:Consolas;color:#a1c0d1}
+.camlist button.picked,.camlist button:hover{background:#154852;border-color:#49dac1;color:#85f6df}
+.camlist i{margin-left:auto}.camlist i.lost{background:#ffad62;box-shadow:none}
+@media(max-width:950px){
+ .console header .ic svg,.console button svg{width:1.63cqw;height:1.63cqw}
+ .console .display:not(.overview,.cctv) button,.console .display:not(.overview,.cctv) small{font-size:11px}
+ .console .trace .spark{height:72px}.console .spark button{font-size:10px}
+ .console .trace{grid-template-columns:95px 1fr 32px}
+ .routebar{right:13px;top:130px}
+}
+@media(max-width:760px){
+ .routebar{top:auto;bottom:128px;left:12px;right:auto}
+ .routegrid{grid-template-columns:1fr}.routebar .btn{padding:0 7px}
+}
+@media(max-aspect-ratio:11/10),(max-width:650px){
+ .console{width:98vw;height:96vh;border:5px solid #14232e;border-radius:9px}
+ .console header,.deskmenu,.console footer{min-height:54px;height:auto;gap:3px;padding:6px;flex-wrap:wrap}
+ .console header .ic,.console .navlink{min-width:28px;height:30px;font-size:0;gap:0}
+ .console header .ic svg,.console button svg{width:15px;height:15px}
+ .mast strong{font-size:14px}.mast img{width:20px}.syn,.refreshTime,.refreshTime b,.console footer small{font-size:11px}
+ .mast span,.more,.console .deskmenu .spacer{display:none}
+ .console .deskmenu button:not(.btn),.console .btn.sm,.statusline{font-size:11px;height:32px;padding:4px 6px;gap:2px}
+ .console .deskmenu button:not(.btn){height:35px;flex:1}.console .deskmenu button:not(.btn) svg{display:none}
+ .display{padding:10px}.flowsheet{grid-template-rows:minmax(190px,1fr) auto auto}
+ .readbank,.gds{flex-wrap:wrap;gap:6px;padding:5px}
+ .readbank button,.gds button{min-height:49px;min-width:190px}
+ .gds>div{width:100%}.plabel,.plabel b,.readbtn span,.gds span,.readbtn small,.gds small,.gds b,.camlist button,.camlist b,.videocap{font-size:12px}
+ .readbtn b,.gds strong{font-size:18px}.statusline{max-width:100%;height:auto}
+ .watch{height:auto;min-height:82%;display:flex;flex-direction:column;gap:9px}
+ .focusview{min-height:180px}.camlist{display:grid;grid-template-columns:1fr 1fr;gap:6px}.camlist b{grid-column:1/-1}.camlist button{height:44px}
+ .focusview .downlink{font-size:14px}
+}
+
+.planlayout{display:grid;grid-template-columns:1fr 1.25fr;gap:17px}
+.area-plan{background:#0d2739;border-radius:13px;padding:5px 8px 9px;display:flex;flex-direction:column;justify-content:center}
+.area-plan svg{text-anchor:middle;fill:#eef8fb;width:100%}
+.area-plan text{font:1.55px "Microsoft YaHei",sans-serif}
+.area-plan>div{font-size:12px;color:#c9dfeb;padding:9px 5px 0;display:flex;justify-content:space-between;border-top:1px solid #325062}
+.area-plan span{color:#ffc271}
+@media(max-width:850px){.planlayout{grid-template-columns:1fr}.area-plan svg{height:180px}}
+@media(min-width:761px) and (max-height:720px){.toolset:has(button[data-a=frame]){top:55%;right:16px}.toolset:has(button[data-a=frame]) button{height:31px}.loc{top:74px}.routebar{top:115px}}

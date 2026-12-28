@@ -1,0 +1,62 @@
+import {readFile} from 'node:fs/promises'
+import {createHash} from 'node:crypto'
+import {Client} from 'pg'
+import {path,env} from '../packages/runtime/src/env'
+import {pool,tx,one} from '../packages/runtime/src/db'
+import {ethanol,winter,criteria} from '../packages/sim-engine/src/case'
+const url=new URL(env.DATABASE_URL)
+const name=url.pathname.slice(1)
+if(!/^andun_[a-z0-9_]+$/.test(name))throw Error('Dedicated andun database required')
+url.pathname='/postgres'
+const admin=new Client({connectionString:url.href})
+await admin.connect()
+try{if(!(await admin.query('select 1 from pg_database where datname=$1',[name])).rowCount)await admin.query('create database "'+name+'"')}finally{await admin.end()}
+const ddl=await readFile(path('docs/codex/02_DATABASE.sql'),'utf8')
+const hash=createHash('sha256').update(ddl).digest('hex')
+await tx(async c=>{
+ const get=(s:string,p:any[]=[])=>one(s,p,c)
+ await c.query("select pg_advisory_xact_lock(62711)")
+ await c.query('create table if not exists migrations(id text primary key,digest text not null)')
+ const prev=await get("select digest from migrations where id='02'")
+ if(!prev){await c.query(ddl);await c.query("insert into migrations values('02',$1)",[hash])}
+ else if(prev.digest!==hash)throw Error('DDL digest mismatch')
+ await c.query(`
+ create table if not exists receipts(actor uuid references users,event_id text,scope text,request_hash text,body jsonb,primary key(actor,event_id));
+ create table if not exists settings(id int primary key,config jsonb not null,version int not null default 0);
+ create table if not exists inbox(id bigint generated always as identity primary key,attempt_id uuid references attempts on delete cascade,kind text not null,body jsonb not null,created_at timestamptz default now());
+ create index if not exists inbox_lookup on inbox(attempt_id,id);
+ create table if not exists delivery(id uuid primary key default gen_random_uuid(),kind text not null,body jsonb not null,created_at timestamptz default now());
+ create table if not exists case_owners(id uuid primary key references case_versions,owner uuid references users);
+ create index if not exists event_lookup on attempt_events(attempt_id,op_type,seq);
+ create index if not exists member_lookup on class_members(user_id,class_id);
+ create index if not exists task_lookup on tasks(class_id);
+ create index if not exists job_lookup on attempts(task_id);
+ create unique index if not exists student_once on attempts(task_id,user_id,role) where status='in_progress';
+ alter table users add column if not exists version int not null default 0;
+ alter table case_versions add column if not exists revision int not null default 0;
+ alter table assessments add column if not exists score numeric(5,2);
+ alter table attempts add column if not exists deadline timestamptz;
+ alter table ai_invocations add column if not exists usage_json jsonb;
+ alter table attempts add column if not exists case_version_id uuid references case_versions;
+ update attempts a set case_version_id=t.case_version_id from tasks t where t.id=a.task_id and a.case_version_id is null;
+ create unique index if not exists ai_once on assessments(attempt_id,rubric_item_id) where layer='ai';
+ create index if not exists attempt_latest on attempts(user_id,task_id,started_at desc);
+ update tasks set task_code=case task_code when 'ETH101' then '361101' else '361102' end where task_code in ('ETH101','ETH102') and config_json->>'course'='化工安全生产';
+ `)
+ await c.query('insert into settings(id,config) values(1,$1) on conflict do nothing',[{model:env.DEEPSEEK_MODEL,coach_ms:env.COACH_TIMEOUT_MS,grader_ms:env.GRADER_TIMEOUT_MS,banned:['正确答案','你答错了','采分点','应该选'],skills:['coach','grader']}])
+ if(process.argv[2]!=='seed')return
+ const ids:Record<string,string>={}
+ for(const [role,label] of [['student','陈同学'],['teacher','周老师'],['admin','实训管理员']]){
+ await c.query("insert into users(account,display_name,password_hash,role) values($1,$2,crypt($3,gen_salt('bf',10)),$1) on conflict do nothing",[role,label,process.env.SEED_PASSWORD||'Andun!2026'])
+ ids[role]=(await get('select id from users where account=$1',[role])).id
+ }
+ await c.query("insert into classes(code,name) values('C01','化工安全实训一班') on conflict do nothing")
+ const cls=(await get("select id from classes where code='C01'")).id
+ for(const r of ['student','teacher'])await c.query("insert into class_members values($1,$2,$3) on conflict do nothing",[cls,ids[r],r])
+ await c.query("insert into case_versions(case_code,version,title,status,schema_json,rubric_json,created_by,approved_by,approved_at) values('ethanol_export',1,'乙醇外输泵区','published',$1,$2,$3,$3,now()) on conflict do nothing",[ethanol,JSON.stringify(criteria),ids.admin])
+ const cv=(await get("select id from case_versions where case_code='ethanol_export' and version=1")).id
+ await c.query("insert into variant_patches(base_case_version_id,patch_code,title,override_json,status) select $1,'winter','低温交接复查',$2,'published' where not exists(select 1 from variant_patches where base_case_version_id=$1 and patch_code='winter')",[cv,winter])
+ for(const [mode,code,title] of [['train','361101','泵区巡检与复判'],['exam','361102','乙醇外输岗位考核']])await c.query('insert into tasks(class_id,case_version_id,mode,task_code,title,config_json,created_by) values($1,$2,$3,$4,$5,$6,$7) on conflict do nothing',[cls,cv,mode,code,title,{duration:45,release:false,course:'化工安全生产'},ids.teacher])
+})
+console.log(name,process.argv[2]||'migration',hash,(await one('select count(*) accounts from users')))
+await pool.end()

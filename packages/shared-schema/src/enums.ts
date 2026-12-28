@@ -1,0 +1,19 @@
+import {z} from 'zod'
+export const role=z.enum(['student','teacher','admin'])
+export const job=z.enum(['operator','safety'])
+export const mode=z.enum(['train','exam'])
+export const verdict=z.enum(['hit','miss','uncertain'])
+export const methods=z.enum(['visual','audio_smell','inquire','instrument_check','dcs_trend'])
+export const hazards=z.enum(['process_param','leak','interlock','safety_accessory','design_mismatch'])
+export const gaps=z.enum(['missed_clue','weak_evidence','role_mismatch'])
+export type UserRole=z.infer<typeof role>
+export type JobRole=z.infer<typeof job>
+export type TaskMode=z.infer<typeof mode>
+export type InspectionMethod=z.infer<typeof methods>
+export type HazardCategory=z.infer<typeof hazards>
+export type ErrorGapType=z.infer<typeof gaps>
+export type CaseStatus='draft'|'published'|'archived'
+export type AttemptStatus='in_progress'|'submitted'|'reviewed'
+export type AiStatus='pending'|'completed'|'failed'
+export type AssessmentLayer='rule'|'ai'|'teacher'
+export type Verdict=z.infer<typeof verdict>

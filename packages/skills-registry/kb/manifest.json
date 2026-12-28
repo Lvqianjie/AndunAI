@@ -1,0 +1,152 @@
+{
+  "version": "kb-1.4",
+  "policy": "prompt-only-no-vector",
+  "hash": "sha256:93f4a08f6a0f2df5f7dc8e12f68bfb29ab51b63bf0630cbe3d044df25a718b42",
+  "files": [
+    {
+      "path": "docs/乙醇外输实训_V1.1/模型/01_乙醇外输泵区_A.glb",
+      "sha256": "sha256:b27208dff88327c502010517f02b798fb6bf00d6290b67e35e4d77eb2b083bfb",
+      "bytes": 7452980
+    },
+    {
+      "path": "docs/乙醇外输实训_V1.1/模型/02_中控室.glb",
+      "sha256": "sha256:9a58771aac240c8d057a742d1c29f91363e072d394650d8cfa51fdec7276ba68",
+      "bytes": 1619828
+    },
+    {
+      "path": "docs/乙醇外输实训_V1.1/模型/03_安全员.glb",
+      "sha256": "sha256:e17e09ecca0d946e376d7776306cde07726b90b51e743271f566eade5b97543f",
+      "bytes": 445128
+    },
+    {
+      "path": "docs/工艺设备巡检要点.pdf",
+      "sha256": "sha256:840e92f7908e32d689a4c591c60c7d588f547073f91a3f91278eaa235e2c3edf",
+      "bytes": 15644531
+    },
+    {
+      "path": "packages/skills-registry/kb/hazards/inspection-cases.md",
+      "sha256": "sha256:f9bc5f67a07b544c61337bbcb7ba6f3df03816e04a999f90151962ffb7dde6ce",
+      "bytes": 893
+    },
+    {
+      "path": "packages/skills-registry/kb/process/ethanol-export.md",
+      "sha256": "sha256:f474938ecef8d43faf98d8ce95e8c3a08614c98118b1900a06ce885e96d2bdb5",
+      "bytes": 910
+    },
+    {
+      "path": "packages/skills-registry/kb/regulation/daily-inspection.md",
+      "sha256": "sha256:e03480970c5b7dc9b3816016d765609a6bf5e965e23596711519f1e8fe2ed23e",
+      "bytes": 1313
+    },
+    {
+      "path": "packages/skills-registry/kb/sources.json",
+      "sha256": "sha256:90e96472eea27a5e1e0b9a7eea9c7a2e265de116a8bf2deb0ac5bac5a4768e82",
+      "bytes": 2384
+    },
+    {
+      "path": "packages/skills-registry/kb/standards/piping-and-safety.md",
+      "sha256": "sha256:3d95337fe50846344498a60bff3f93f797f41792017b6e151ff25b948faca2e8",
+      "bytes": 1371
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/README.md",
+      "sha256": "sha256:a12f1a555829373d54de5a9150c0d6db063eef1692bc8cc775bd43ed30e011b5",
+      "bytes": 422
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/course/annotation.json",
+      "sha256": "sha256:78dbffb5059cbc723d420788c836f82cdc53f6317a067d7bf7c368baa3c8d19b",
+      "bytes": 3143
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/course/page-67.png",
+      "sha256": "sha256:a7d52a19f34669cbd9a40682f58d9275dae9cf1e5604faf31ba4a992866a763d",
+      "bytes": 993860
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/course/page-68.png",
+      "sha256": "sha256:adb306b13fe1e7eec25be445690dbebc27d43b0bea07cb0341b7fd3865d3d5af",
+      "bytes": 1039439
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/course/page-69.png",
+      "sha256": "sha256:0b465595a059597aee1b56c800ae23eccfda35febb7c1fe73f500ea9498dd6a7",
+      "bytes": 863423
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/course/page-70.png",
+      "sha256": "sha256:8c18ca6124b83c1c3eebf8d33490cc68a4ba14c4ca03da79ac203fab1593fb44",
+      "bytes": 1257344
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/images/annotation.json",
+      "sha256": "sha256:30826289eb91b86c51379178424405a0008136176c6e19d2a3d268999fc704d7",
+      "bytes": 1617
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/images/dcs-console.jpg",
+      "sha256": "sha256:b870d4b12d3036f2b4669c7ee1a6a53b35042afa93a0ef842e354f4e0dc05b58",
+      "bytes": 287189
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/images/pi101a-gauge.jpg",
+      "sha256": "sha256:2217df40feee279be0818aa643006afcee27f6182c129649396c30b3d512f1f6",
+      "bytes": 237958
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/images/walkdown-route.jpg",
+      "sha256": "sha256:1cc24d7f507e7a598bc4359ee5cd00ddee0b2b0cb295a7161ff61d030467e842",
+      "bytes": 131960
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/rendered/annotation.json",
+      "sha256": "sha256:9393d13665fa4520fee0291de1acf6e7aff66487ee90af3767f7e592e58f355b",
+      "bytes": 4846
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/rendered/branch.jpg",
+      "sha256": "sha256:f8f5b177fcf96ec16694f3ff75f9c2df13f4afbc73ec8a47b11391b38f6d4136",
+      "bytes": 129293
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/rendered/frost.jpg",
+      "sha256": "sha256:ae942d266992723beb9b4fbec924c97183a471583d60a3d5edfb2d35195bdf66",
+      "bytes": 132985
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/rendered/high.jpg",
+      "sha256": "sha256:ca07d4653ce28b4e36c17ff120e27bda6350235bfccba41bf720f6ad6d8014b1",
+      "bytes": 111413
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/rendered/lock-off.jpg",
+      "sha256": "sha256:3c69d05c6fba9086e8124dc6234fee1af13bf3e662ef5ac9ee8568a0be790712",
+      "bytes": 33065
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/rendered/lock-on.jpg",
+      "sha256": "sha256:fe52da392c67105d76212206fd89a14afc3d56516bb7f0c831f0dd1e3b062ecf",
+      "bytes": 28473
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/rendered/normal.jpg",
+      "sha256": "sha256:4fc79cbfcb59c73d244ffcdc0aa24076b808399b91376348124515d0c74235bc",
+      "bytes": 110982
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/rendered/seal.jpg",
+      "sha256": "sha256:1e768f342a2f135de59fe7f32b90867206303a7e03e96a0c39717b2ae3a04ce2",
+      "bytes": 150609
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/rendered/shared.jpg",
+      "sha256": "sha256:e2205a88133cf6155dabb81ab1db7ec21942f198e1f90036dd59c9bf5b4200c5",
+      "bytes": 150507
+    },
+    {
+      "path": "packages/skills-registry/kb/visual-examples/rendered/wrapped.jpg",
+      "sha256": "sha256:d4d8285e5a0845df714e6e7a730521fb3b007c5c69920136eb35ef8f32ee0e1a",
+      "bytes": 108872
+    }
+  ]
+}

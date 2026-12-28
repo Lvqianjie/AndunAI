@@ -1,0 +1,29 @@
+services:
+  postgres:
+    restart: unless-stopped
+    mem_limit: 320m
+    environment:
+      POSTGRES_PASSWORD: ${PG_PASS:?}
+    logging: &log
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+  redis:
+    restart: unless-stopped
+    mem_limit: 192m
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "120mb", "--maxmemory-policy", "noeviction", "--requirepass", "${REDIS_PASS:?}"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASS:?}
+    logging: *log
+  minio:
+    restart: unless-stopped
+    mem_limit: 448m
+    environment:
+      MINIO_ROOT_USER: ${S3_USER:?}
+      MINIO_ROOT_PASSWORD: ${S3_PASS:?}
+      GOMEMLIMIT: 256MiB
+      MINIO_BROWSER: "off"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/ready"]
+    logging: *log

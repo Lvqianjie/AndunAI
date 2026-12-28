@@ -1,0 +1,8 @@
+{
+  "name": "@andun/sim-engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx --test test/*.test.*"
+  }
+}

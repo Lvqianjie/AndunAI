@@ -1,0 +1,66 @@
+{
+  "verified_on": "2026-12-18",
+  "local_sources": [
+    {
+      "id": "inspection-handbook",
+      "path": "docs/工艺设备巡检要点.pdf",
+      "sha256": "sha256:840e92f7908e32d689a4c591c60c7d588f547073f91a3f91278eaa235e2c3edf",
+      "use": "案例迁移、课程图像与教学位号映射"
+    },
+    {
+      "id": "ethanol-v11-assets",
+      "path": "docs/乙醇外输实训_V1.1/模型",
+      "use": "三维场景结构与位号复用，逐文件哈希见 manifest.json"
+    }
+  ],
+  "official_sources": [
+    {
+      "id": "hazardous-chemicals-safety-law",
+      "title": "中华人民共和国危险化学品安全法",
+      "promulgated_by": "全国人民代表大会常务委员会",
+      "adopted_on": "2025-12-27",
+      "effective_on": "2026-05-01",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_4e160e51cc134696a183a5f531f097e5.html",
+      "used_for": [
+        "regulation/daily-inspection.md#statutory-baseline"
+      ]
+    },
+    {
+      "id": "gbt-20801-1-2025",
+      "title": "GB/T 20801.1-2025 压力管道规范 工业管道 第 1 部分：总则",
+      "status_on_2026-12-18": "现行",
+      "effective_on": "2026-05-01",
+      "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=42BA7D06A208E936E06397BE0A0ACDC9",
+      "used_for": [
+        "standards/piping-and-safety.md#current-piping"
+      ]
+    },
+    {
+      "id": "gb-30871-2022",
+      "title": "GB 30871-2022 危险化学品企业特殊作业安全规范",
+      "status_on_2026-12-18": "现行",
+      "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=DAB6B92C0762FC96E05397BE0A0A5F84",
+      "used_for": [
+        "standards/piping-and-safety.md#special-work-scope"
+      ]
+    },
+    {
+      "id": "gbt-30579-2022",
+      "title": "GB/T 30579-2022 承压设备损伤模式识别",
+      "status_on_2026-12-18": "现行",
+      "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=DAB8B40046AA896BE05397BE0A0A0B32",
+      "used_for": [
+        "standards/piping-and-safety.md#damage"
+      ]
+    },
+    {
+      "id": "gbt-38109-2019",
+      "title": "GB/T 38109-2019 承压设备安全附件及仪表应用导则",
+      "status_on_2026-12-18": "现行",
+      "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=95A47695C53A4F2CE05397BE0A0AB3E0",
+      "used_for": [
+        "standards/piping-and-safety.md#accessory"
+      ]
+    }
+  ]
+}

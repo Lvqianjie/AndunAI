@@ -1,0 +1,5 @@
+{
+  "name": "@andun/runtime",
+  "private": true,
+  "type": "module"
+}

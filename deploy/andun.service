@@ -1,0 +1,39 @@
+[Unit]
+Description=Andun AI chemical safety training
+Wants=network-online.target
+After=network-online.target docker.service andun-loop@5432.socket andun-loop@6379.socket andun-loop@9000.socket
+Requires=andun-loop@5432.socket andun-loop@6379.socket andun-loop@9000.socket
+StartLimitIntervalSec=180
+StartLimitBurst=15
+
+[Service]
+Type=exec
+User=andun
+Group=andun
+WorkingDirectory=/opt/andun/current
+Environment=ANDUN_PUBLIC_HOST=andun.example.com
+Environment=ANDUN_PUBLIC_PROFILE=/var/lib/andun/runtime.json
+Environment=NODE_ENV=production
+Environment=TSX_DISABLE_CACHE=1
+EnvironmentFile=/etc/andun/model.env
+EnvironmentFile=/etc/andun/runtime.env
+ExecStart=/opt/andun/node22/node --max-old-space-size=288 --import tsx tools/public-serve.ts
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=35
+MemoryHigh=380M
+MemoryMax=480M
+PrivateTmp=true
+NoNewPrivileges=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
