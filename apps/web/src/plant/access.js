@@ -138,7 +138,7 @@ export class Walk {
   for(let i=common;i<b.length;i++)this.queue.push({track:b[i],dir:1})
   this.dest=dst
  }
- move(p,dt,w,a,look,speedOnGround=1.65,inFlight=false){
+ move(p,dt,w,a,look,speedOnGround=3.3,inFlight=false){
   p.y=p.y||0
   const old={...p},manual=Math.hypot(w,a)>.01
   if(manual||look)this.stop()
@@ -152,7 +152,7 @@ export class Walk {
    const target=task.ground,d=distance(p,target),dx=target.x-p.x,dz=target.z-p.z
    if(d<.004)this.queue.shift()
    else{
-    const yaw=atan2(-dx,-dz),f=Math.min(1,dt*1.58/d)
+    const yaw=atan2(-dx,-dz),f=Math.min(1,dt*3.1/d)
     face(p,yaw,-.115,dt)
     if(Math.abs(angle(yaw-p.az))<1.01){p.x+=dx*f;p.z+=dz*f}
    }
@@ -177,14 +177,14 @@ export class Walk {
     const view=next.yaw+(dir<0?PI:0)
     if(task||Math.abs(w)>.5&&!a)face(p,view+(!task&&w<0?PI:0),Math.atan(next.slope*dir*(w<0?-1:1))*.74-.14,dt)
     if(!task||Math.abs(angle(p.az-view))<1.04){
-     const speed=Math.abs(next.slope)>.05?.645:1.32
+     const speed=Math.abs(next.slope)>.05?1.14:2.4
      const u=clamp(p.u+dir*speed*dt,0,route.total)
      const after=pointAt(route,u)
      const edge=route.path[next.index-(dir<0?1:0)].u
      
      const fraction=Math.min(1,Math.abs(edge-p.u)/speed/Math.max(dt,1e-6))
      p.u=Math.abs(next.slope)<.05&&Math.abs(after.slope)>.05&&fraction<1
-       ?clamp(edge+dir*.645*dt*(1-fraction),0,route.total):u
+       ?clamp(edge+dir*1.14*dt*(1-fraction),0,route.total):u
      const pt=pointAt(route,p.u)
      Object.assign(p,{x:pt.x,y:pt.y,z:pt.z})
      if(Math.abs(p.u-limit)<1e-5){
@@ -197,7 +197,7 @@ export class Walk {
    const l=Math.max(1,hypot(w,a)),dx=(a*cos(p.az)-w*sin(p.az))/l,dz=(-a*sin(p.az)-w*cos(p.az))/l
    const enter=!inFlight&&['west','rack'].map(id=>routes[id]).find(r=>distance(p,r.path[0])<.54&&cos(pointAt(r,0).yaw-atan2(-dx,-dz))>.55)
    if(enter){
-    const start=enter.path[0],d=distance(p,start),f=Math.min(1,dt*1.55/(d||1))
+    const start=enter.path[0],d=distance(p,start),f=Math.min(1,dt*2.4/(d||1))
     p.x+=(start.x-p.x)*f;p.z+=(start.z-p.z)*f
     if(d<.006){p.u=0;p.track=enter.id}
    }else{

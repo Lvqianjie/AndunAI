@@ -8,8 +8,9 @@
     "db:migrate": "tsx tools/db.ts",
     "db:seed": "tsx tools/db.ts seed",
     "dev": "concurrently -k \"tsx apps/api/src/index.ts\" \"tsx apps/ai-worker/src/index.ts\" \"vite apps/web\"",
+    "visual": "node tools/visual.mjs",
     "assets": "node tools/pack.mjs",
-    "build": "pnpm --filter @andun/web build && node tools/bundle.mjs",
+    "build": "pnpm --filter @andun/web build && node tools/bundle.mjs && tsx tools/check-layout.ts",
     "test": "tsx --test packages/sim-engine/test/*.test.* tests/regressions/*.test.ts",
     "platform": "tsx packages/eval-suite/platform.ts",
     "eval": "tsx tools/agent-eval.ts",
@@ -36,6 +37,7 @@
     "pg": "^8.16.3",
     "react": "18.3.1",
     "react-dom": "18.3.1",
+    "sharp": "0.35.6",
     "three": "0.180.0",
     "zod": "^3.25.76"
   },

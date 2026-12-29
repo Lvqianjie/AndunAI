@@ -92,7 +92,8 @@ export function fixtures(site,flags){
  k.plane(sign(label,'#183748'),-2.37,.89+i*.115,2.46,.216,.063)
  })
  site.animateParts=ms=>{
- stem.position.y=3.19+.003*(site.state.op??0)
+ stem.visible=site.state.op!=null
+ if(stem.visible)stem.position.y=3.19+.003*site.state.op
  if(!leak)return false
  drops.forEach((o,i)=>{const t=(ms/1000+i*.61)%3.05;o.visible=t<.214;o.position.y=.54-4.905*t*t;o.scale.y=1+t*2.4})
  return true

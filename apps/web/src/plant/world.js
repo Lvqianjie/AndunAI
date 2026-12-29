@@ -115,11 +115,11 @@ export class Site {
   this.walk.stop();this.flight=null;this.player={...preset[this.mode]}
   this.zoom=this.zoomTarget=1;this.clearInput();this.shoulder=1
   this.view.align(this.player);this.lastFocus=null
-  this.first=this.mode==='room';this.refresh=true
+  this.first=this.mode!=='menu';this.refresh=true
  }
  switch(mode,code,state){
   if(mode==='room')this.ensureRoom()
-  this.seated=false;this.mode=mode;this.past=false;this.framing=false
+  this.enabled=true;this.transition=null;this.seated=false;this.mode=mode;this.past=false;this.framing=false
   this.person.root.visible=false;this.code=code
   this.person=mode==='room'?this.operator:this.patrol
   this.factory.set(code||'B',state||{})
@@ -234,7 +234,7 @@ export class Site {
   cancelAnimationFrame(this.frameId);this.life.abort();this.selection.remove()
   this.clearInput();this.walk.stop();this.drag=null;this.paused=true;this.on=null
   for(const k of ['oncontextmenu','onwheel','onpointerdown','onpointermove','onpointerup','onpointercancel'])this.canvas[k]=null
-  this.canvas.remove()
+  this.canvas.onclick=null;this.canvas.remove()
  }
  resume(on){
   this.life=new AbortController();this.on=on;this.events()
@@ -254,6 +254,7 @@ export class Site {
   listen(window,'blur',()=>{this.clearInput();this.drag=null;box.hidden=true;this.walk.stop()})
   listen(document,'visibilitychange',()=>{if(document.hidden)this.clearInput()})
   listen(window,'keydown',e=>{
+   if(this.mode==='field'&&['KeyJ','KeyE','KeyQ','KeyR','KeyF'].includes(e.code))return
    if(this.seated||!this.enabled||e.metaKey||e.ctrlKey||e.altKey||/input|textarea|select/i.test(e.target.tagName))return
    if(e.code==='Space'&&this.mode!=='menu'){
     e.preventDefault()
@@ -266,7 +267,7 @@ export class Site {
    if(e.code==='KeyC')this.toggleFollow()
    if(e.code==='KeyX'&&this.mode==='field'){this.walk.stop();this.refresh=true}
    if(e.code==='KeyE'&&this.mode==='room'){this.on('seat');return}
-   if(['KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyI','KeyJ','KeyK','KeyL'].includes(e.code)){
+   if(['KeyW','KeyS','KeyA','KeyD','ShiftLeft','ShiftRight','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyI','KeyJ','KeyK','KeyL'].includes(e.code)){
     e.preventDefault()
     if(e.code==='KeyW'&&!this.keys.has(e.code)&&!this.alarm&&!this.player.track)this.motion.pressW(e.timeStamp)
     this.keys.add(e.code);this.refresh=true
@@ -283,15 +284,16 @@ export class Site {
    if(this.keys.delete(e.code))this.refresh=true
   })
   C.oncontextmenu=e=>e.preventDefault()
-  C.onwheel=e=>{if(this.enabled){e.preventDefault();this.magnify(e.deltaY<0?1.13:1/1.13)}}
+  C.onwheel=e=>{if(this.mode==='field')return;if(this.enabled){e.preventDefault();this.magnify(e.deltaY<0?1.13:1/1.13)}}
   C.onpointerdown=e=>{
-   if(!this.enabled||this.seated)return
+   if(!this.enabled||this.seated||document.pointerLockElement===C)return
    e.preventDefault()
    C.setPointerCapture(e.pointerId)
    this.drag={id:e.pointerId,x:e.clientX,y:e.clientY,length:0,frame:this.mode==='field'&&!this.alarm&&(this.framing||e.shiftKey)}
    C.classList.add('dragging')
   }
   C.onpointermove=e=>{
+   if(document.pointerLockElement===C&&this.enabled){this.turn(e.movementX,e.movementY);return}
    const d=this.drag
    if(!d&&this.enabled&&this.mode==='room'&&e.pointerType==='mouse'){
     C.style.cursor=this.screenAt(e.clientX-C.getBoundingClientRect().left,e.clientY-C.getBoundingClientRect().top)?'pointer':'grab'
@@ -316,6 +318,15 @@ export class Site {
   }
   C.onpointercancel=()=>{this.drag=null;box.hidden=true;C.classList.remove('dragging')}
  }
+ locate(node){
+  this.clearInput();this.walk.stop()
+  const [x,y,z]=node.three_preset.pos,[tx,ty,tz]=node.three_preset.target
+  const az=Math.atan2(x-tx,z-tz),el=Math.atan2(ty-y,Math.hypot(x-tx,z-tz))
+  const track=y>10?(x<0?'T-101':'T-102'):null
+  this.first=true;this.zoomTarget=1;this.view.follow=true
+  this.transition={from:{...this.player,y:this.player.y||0,az:az+Math.atan2(Math.sin(this.view.az-az),Math.cos(this.view.az-az))},to:{x,y:y-1.61,z,az,el,track,u:track?routes[track].total:0},start:performance.now()}
+  this.refresh=true
+ }
  move(dt,t){
   const p=this.player,cam=this.cam,key=(...k)=>+k.some(x=>this.keys.has(x)),aspect=cam.aspect
   if(this.mode==='room'&&this.seated){
@@ -339,13 +350,21 @@ export class Site {
   }else{
    this.factory.scene.fog.near=24;this.factory.scene.fog.far=101
    const field=this.mode==='field'
+   if(this.transition){
+    const {from,to,start}=this.transition
+    const f=clamp((performance.now()-start)/720,0,1)
+    for(const k of ['x','y','z','az','el'])p[k]=lerp(from[k],to[k],f*f*(3-2*f))
+    p.track=null
+    if(f===1){Object.assign(p,to);this.transition=null}
+    this.refresh=true
+   }
    const w=key('KeyW','ArrowUp')-key('KeyS','ArrowDown')+ (this.joyY||0)
    const a=key('KeyD','ArrowRight')-key('KeyA','ArrowLeft')+(this.joyX||0)
    if(this.keys.size)this.turn((key('KeyL')-key('KeyJ'))*dt*410,(key('KeyK')-key('KeyI'))*dt*370)
    const motion=this.motion,view=this.view
    const allowed=this.enabled&&!this.alarm
    if(!view.follow&&(w||a)&&!p.track){p.az=view.az;p.el=view.el}
-   const input=motion.advance(dt,w,a,p.az,!!p.track,!field)
+   const input=motion.advance(dt,w,a,p.az,!!p.track,!field,!!key('ShiftLeft','ShiftRight'))
    const startX=p.x,startZ=p.z
    let gait={speed:0,dir:1}
    if(field){

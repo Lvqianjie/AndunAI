@@ -183,12 +183,14 @@ submit_attempt -> 同步算 evaluateRules + 入队 BullMQ grade_attempt -> 立�
 ### 4.4 单图按需视觉校验（可选，不阻塞主链路）
 - 仅在学生保存 3D 框选取证截图且配置 `LLM_MODEL_VISION` 时，异步发起单次视觉校验并写入 `evidence_items.vision_check`；失败记录 `error_code`。
 
-### 4.5 确定性知识增强（纯提示词注入，零向量库）
-- **零向量、零自主检索**：不引入 `pgvector`、Embedding 或自主 `tool_call`；所有领域知识以版本化 Markdown/JSON 存放在 `packages/skills-registry/kb/`，由宿主代码按确定性规则精确加载并拼入 Prompt。
-- **四类核心知识包**（按 `role` + `case_code` + `device_tags` + `hazard_category` + `mode` 精确选取）：
-  1. 规程与法规（`regulation/`）：《安监总管三〔2012〕103号》、《应急〔2019〕78号》及岗位巡检频次/联锁管理条款。
-  2. 国家/行业标准（`standards/`）：`HG 20559-1993`（P&ID 基本单元）、`GB/T 30579-2022`（承压设备损伤模式）、`GB/T 38109-2019`（安全附件及仪表）摘要条款。
-  3. 典型隐患与事故案例（`hazards/`）：《工艺设备巡检要点》真实案例（探头塑料膜包裹、共用测点、DCS 低低液位联锁切除、开式/缺出口安全阀、与 P&ID 材质不符、低温未盘泵、重复渗漏仅换垫片治标）。
-  4. 装置位号与工艺卡片（`process/`）：正常控制范围、偏离后果、介质风险与“五勤”操作要点。
-  5. **场景图片与标准标注案例图（`visual-examples/`）**：每张标准样本图配套同目录 `annotation.json`（位号、异常区域框/说明、判定依据、对应标准条款、红线警示），覆盖典型场景（正常/异常表盘与指针、气体探头塑料膜包裹、共用测点、开式/缺出口安全阀、材质/吹扫管线不符、DCS 联锁`投入/切除`界面截图、法兰渗漏/低温结霜）。按需用于：①单图视觉校验（`LLM_MODEL_VISION`）的 few-shot 对照样本；②`train` 复盘页与教师复核台的“标准对照图”；③`eval-suite` 视觉回归样本。**文本-only Coach/Grader 主链路不无条件塞图以控延迟与成本**。
-- **注入隔离与溯源**：每条注入片段（含图片 `visual_ref`）带稳定 `kb_ref`（文件#条款）与预算上限截断；**`exam` 模式严禁向 Coach/学生侧注入采分点、标准答案、标注图或案例结论片段**。模型仅允许引用本次注入的条款，禁编造标准编号；每次调用将 `kb_version`、`kb_refs` 与 `kb_content_hash`（SHA-256）写入 `ai_invocations`。
+### 4.5 确定性知识增强（纯提示词注入 + 后台可管理知识资产，零向量库）
+- **零向量、零自主检索**：不引入 `pgvector`、Embedding 或自主 `tool_call`；知识资产由**管理员/教师在后台 `/admin/knowledge`（及草稿态）可视化维护**，发布时生成不可变 `kb_version` + `kb_content_hash`，存放在 `kb_versions` / `kb_assets` 表（图片存 MinIO/S3），启动种子从 `packages/skills-registry/kb/` 导入首版。
+- **可管理资产类型（`asset_type`）**：
+  1. 规程/法规/标准/工艺卡片/SOP（`regulation` / `standard` / `process_card` / `sop`）：条款号、正文、正常范围、适用岗位与位号/隐患标签。
+  2. 典型隐患与案例（`hazard_case`）：《工艺设备巡检要点》真实案例与事故教训。
+  3. **场景图片与标准标注案例图（`visual_example`）**：上传图 + `annotations_json`（异常区域框、说明、绑定标准条款），服务单图视觉校验、`train` 复盘并排对照、教师复核参考与 `eval-suite`。
+  4. **题库、标准答案与评分细则（`question` / `answer_key` / `rubric`）**：支持后台编辑、打标、预览与回归验证。
+- **硬隔离与溯源**：
+  - 宿主代码按 `applicable_roles`、`case_codes`、`device_tags`、`hazard_tags` 精确抽取注入 Prompt，带稳定 `kb_ref` 与 Token 预算截断。
+  - **物理隔离铁律**：`answer_key` 与 `rubric` **只允许注入 `Grader` 与教师端/`train` 复盘页**，硬拦截进入任何学生侧 `Coach`；**`exam` 模式强制加 `allow_in_exam = TRUE`，严禁向学生侧注入答案、采分点、标注图或案例结论**。
+  - 模型仅允许引用本次注入的条款；每次调用将 `kb_version`、`kb_refs` 与 `kb_content_hash`（SHA-256）写入 `ai_invocations`。

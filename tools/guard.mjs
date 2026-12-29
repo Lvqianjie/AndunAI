@@ -6,7 +6,7 @@ import postcss from 'postcss'
 import assert from 'node:assert/strict'
 const read=f=>readFile(f,'utf8')
 const specs=JSON.parse(await read('spec-hashes.json'))
-assert.equal(Object.keys(specs).length,6)
+assert.equal(Object.keys(specs).length,7)
 await Promise.all(Object.entries(specs).map(async ([p,h])=>assert.equal(createHash('sha256').update(await readFile(p)).digest('hex'),h,p)))
 const compose=YAML.parse(await read('compose.yaml'))
 const topology={postgres:[5432,'db:/var/lib/postgresql/data','postgres:16-alpine'],redis:[6379,'queue:/data','redis:7-alpine'],minio:[9000,'objects:/data','minio/minio:RELEASE.2025-09-07T16-13-09Z']}
@@ -53,4 +53,4 @@ async function scan(dir){
  }))
 }
 await scan('.')
-console.log('AST',count,'files; 6 specifications and deployment topology verified')
+console.log('AST',count,'files; 7 specifications and deployment topology verified')

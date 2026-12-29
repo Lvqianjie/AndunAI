@@ -9,10 +9,10 @@ export function expandSelection(value:unknown,refs:string[]){
  return {gap_type:gaps.options[g],missing_refs:r.map(i=>refs[i]),selected_followup_id:followups[f]}
 }
 type Stage=Parameters<Call>[1]
-export const errorCode=(e:any)=>e?.name==='TimeoutError'||e?.name==='AbortError'?'COACH_TIMEOUT':e?.code==='COACH_GUARD_BLOCKED'||e?.name==='ZodError'?'COACH_GUARD_BLOCKED':typeof e?.code==='string'&&e.code.startsWith('MODEL_')?e.code:'LLM_UPSTREAM_ERROR'
+export const errorCode=(e:any)=>e?.name==='TimeoutError'||e?.name==='AbortError'?'COACH_TIMEOUT':e?.code==='TOKEN_BUDGET_EXCEEDED'?e.code:e?.code==='COACH_GUARD_BLOCKED'||e?.name==='ZodError'?'COACH_GUARD_BLOCKED':typeof e?.code==='string'&&e.code.startsWith('MODEL_')?e.code:'LLM_UPSTREAM_ERROR'
 export function payload(prompt:string,kind:Stage,model:string){
  const stream=kind==='B'
- if(kind==='A')prompt+='\n输出严格 JSON 对象，gap_type 只能是 missed_clue、weak_evidence、role_mismatch 之一。missing_refs 固定为空数组。selected_followup_id 只能从给出的白名单逐字选择。输出格式 {"gap_type":"missed_clue","missing_refs":[],"selected_followup_id":"describe_visible_condition"}。'
+ if(kind==='A'&&!prompt.includes('严格格式 {"gap_type"'))prompt+='\n输出严格 JSON 对象，gap_type 只能是 missed_clue、weak_evidence、role_mismatch 之一。missing_refs 固定为空数组。selected_followup_id 只能从给出的白名单逐字选择。输出格式 {"gap_type":"missed_clue","missing_refs":[],"selected_followup_id":"describe_visible_condition"}。'
  return {model,thinking:{type:env.DEEPSEEK_THINKING},messages:[{role:'user',content:prompt}],temperature:0,max_tokens:kind==='grader'?320:kind==='A'?240:64,stream,...(stream?{stream_options:{include_usage:true}}:{response_format:{type:'json_object'}})}
 }
 const bad=(http?:number,request_id?:string|null,code='LLM_UPSTREAM_ERROR')=>Object.assign(Error(code),{http,request_id,code})
@@ -47,22 +47,25 @@ export async function decode(response:Response,kind:Stage){
  }
  if(!done)line(tail+decoder.decode())
  if(!done)throw bad(undefined,request_id,'MODEL_STREAM_INCOMPLETE')
- }else{let data:any;try{data=await response.json()}catch{throw bad(response.status,request_id,'MODEL_INVALID_JSON')};accept(data)}
+ }else{let data:any;try{data=await response.json()}catch(e){if(!(e instanceof SyntaxError))throw e;throw bad(response.status,request_id,'MODEL_INVALID_JSON')};accept(data)}
  if(!content.trim())throw bad(response.status,request_id,'MODEL_EMPTY_OUTPUT')
  let value:any=content.trim()
  if(kind!=='B')try{value=JSON.parse(content)}catch{throw bad(response.status,request_id,'MODEL_INVALID_JSON')}
  return {value,usage,first,request_id,chunks}
 }
 export type Log=Parameters<Call>[3]&{status:'ok'|'blocked'|'timeout'|'error',model:string,latency_ms:number,ttft_ms?:number,usage?:any,error_code?:string,error_detail?:string,http?:number,request_id?:string,result?:any}
-export function modelCall(record:(log:Log)=>Promise<void>,options:{model?:string,coach_ms?:number,grader_ms?:number,validatedChunks?:(chunks:string[])=>void}={}):Call{
+export function modelCall(record:(log:Log)=>Promise<void>,options:{reserve?:(bytes:number)=>Promise<(usage?:number)=>Promise<void>>,model?:string,coach_ms?:number,grader_ms?:number,validatedChunks?:(chunks:string[])=>void}={}):Call{
  return async(prompt,kind,timeout,trace,validate)=>{
  const model=options.model||env.DEEPSEEK_MODEL
  const started=Date.now()
+ let settle:((n?:number)=>Promise<void>)|undefined
  const log:Log={...trace,model,latency_ms:0,status:'error'}
  try{
  if(!env.DEEPSEEK_API_KEY)throw bad()
  const ms=Math.min(timeout,kind==='A'?2500:Infinity,kind==='grader'?options.grader_ms??env.GRADER_TIMEOUT_MS:options.coach_ms??env.COACH_TIMEOUT_MS)
- const resp=await postModel(env.DEEPSEEK_BASE_URL.replace(/\/+$/,'')+'/chat/completions',env.DEEPSEEK_API_KEY,JSON.stringify(payload(prompt,kind,model)),ms)
+ const body=payload(prompt,kind,model)
+ settle=await options.reserve?.(Buffer.byteLength(body.messages[0].content)+body.max_tokens+64)
+ const resp=await postModel(env.DEEPSEEK_BASE_URL.replace(/\/+$/,'')+'/chat/completions',env.DEEPSEEK_API_KEY,JSON.stringify(body),ms)
  log.http=resp.status;log.request_id=resp.headers.get('x-request-id')?.match(/^[a-z0-9_-]{1,100}$/i)?.[0]
  const result=await decode(resp,kind)
  log.http=resp.status;log.request_id=result.request_id;log.usage=result.usage;log.ttft_ms=result.first&&result.first-started
@@ -78,6 +81,6 @@ export function modelCall(record:(log:Log)=>Promise<void>,options:{model?:string
  log.error_detail=e?.reason??(e?.name==='ZodError'?'schema_invalid':e?.code?.startsWith?.('MODEL_')?e.code:undefined)
  log.http??=e.http;log.request_id??=e.request_id
  throw e
- }finally{log.latency_ms=Date.now()-started;await record(log)}
+ }finally{await settle?.(log.usage?.total_tokens);log.latency_ms=Date.now()-started;await record(log)}
  }
 }

@@ -3,7 +3,7 @@ export const PI=Math.PI, Y=new T.Vector3(0,1,0), vec=(...args)=>new T.Vector3(..
 export function rng(seed=128) {return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)}
 export function canvasTex(w,h,draw,srgb=true){
  const cv=document.createElement('canvas');cv.width=w;cv.height=h
- const g=cv.getContext('2d');draw(g,w,h)
+ const g=cv.getContext('2d',{willReadFrequently:true});draw(g,w,h)
  const t=new T.CanvasTexture(cv); if(srgb)t.colorSpace=T.SRGBColorSpace
  t.anisotropy=8;return t
 }

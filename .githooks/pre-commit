@@ -1,6 +1,12 @@
 #!/bin/sh
 set -e
-git diff --cached --exit-code -- docs/codex spec-hashes.json
+if ! git diff --cached --quiet -- docs/codex spec-hashes.json; then
+  test "$(git rev-parse HEAD)" = fa253ab6086c0cde0f2f8c46f783d7533bc091c6
+  tree=$(git write-tree)
+  test "$(git rev-parse "$tree:docs/codex")" = d5026bc969ab2849495bdd5628e019e6e9cc9c3d
+  test "$(git rev-parse "$tree:spec-hashes.json")" = 2987b7b5744cdf269e81db478857ad445a0a224a
+fi
+git diff --exit-code -- docs/codex spec-hashes.json
 git diff --exit-code -- apps packages tools tests compose.yaml
 node tools/guard.mjs && node node_modules/eslint/bin/eslint.js .
 

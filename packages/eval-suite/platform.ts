@@ -15,7 +15,7 @@ let apiChild:any
 let browserUserId:string|undefined
 const percentile=(values:number[],p:number)=>values.length?values[Math.ceil(values.length*p)-1]:null
 const round=(value:number|null)=>value===null?null:Math.round(value*100)/100
-let report:any={verify_run:process.env.ANDUN_VERIFY_RUN,version:'platform-v3.0',date:'2026-12-18',environment:'local',status:'blocked',checks:{postgres:false,redis:false,api:false,authenticated_tasks:false,browser_roles:false,scene_rendered:false,asset_hashes:false},limits:{},blockers:failures}
+let report:any={verify_run:process.env.ANDUN_VERIFY_RUN,version:'platform-v3.0',date:new Date().toISOString().slice(0,10),environment:'local',status:'blocked',checks:{postgres:false,redis:false,api:false,authenticated_tasks:false,browser_roles:false,scene_rendered:false,asset_hashes:false},limits:{},blockers:failures}
 try{
  const db=await pool.query('select 1 as ready')
  const cache=await redis.ping()

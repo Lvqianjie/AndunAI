@@ -54,7 +54,7 @@ export const commitStudent=batch(async list=>{
  ), changed as (
  update attempts a set version=i.seq,step=i.step,status=case when i.op='submit' then 'submitted' else a.status end,
  submitted_at=case when i.op='submit' then now() else a.submitted_at end,
- rule_score=coalesce(i.score,a.rule_score),redline_failed=coalesce(i.hits,a.redline_failed),needs_review=coalesce(i.hits,a.needs_review)
+ rule_score=coalesce(i.score,a.rule_score),redline_failed=coalesce(i.hits,a.redline_failed),needs_review=coalesce(i.hits,a.needs_review) or a.budget_block is not null
  from changes i join users u on u.id=i.actor and u.is_active and u.role='student'
  where a.id=i.id and a.user_id=i.actor and a.status='in_progress' and a.version=i.seq-1 and exists(select 1 from tasks t join class_members m on t.class_id=m.class_id where t.id=a.task_id and m.user_id=i.actor and m.role='student' and (i.op='submit' or t.mode='train' or a.deadline is null or a.deadline>now()))
  returning i.*
@@ -95,8 +95,8 @@ export const openStudent=batch(async input=>tx(async c=>{
  left join lateral (select id,status,version from attempts where user_id=q.actor and task_id=t.id and role=q.role order by started_at desc limit 1) prev on true
  for share of t
  ), created as (
- insert into attempts(task_id,user_id,role,variant_patch_id,case_version_id,status,deadline)
- select task,actor,role,case when use_patch then winter end,case_version_id,'in_progress',least(now()+make_interval(mins=>coalesce(duration,45)),end_at)
+ insert into attempts(task_id,user_id,role,variant_patch_id,case_version_id,status,kb_version_id,deadline)
+ select task,actor,role,case when use_patch then winter end,case_version_id,'in_progress',(select id from kb_versions where status='published'),least(now()+make_interval(mins=>coalesce(duration,45)),end_at)
  from eligible where status is distinct from 'in_progress' and (mode='train' or (id is null and not variant)) and (not use_patch or winter is not null)
  returning id,task_id,user_id,role,status,version
  ), events as (

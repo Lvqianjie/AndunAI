@@ -1,0 +1,51 @@
+[
+  {
+    "name": "pfd-isometric-base",
+    "width": 1920,
+    "height": 1080,
+    "kb": 550,
+    "prompt": "Wide 16:9 professional digital twin engineering visualization on an absolutely flat solid midnight navy #0B1622 background all around. Orthographic isometric from above. A polished precision CAD industrial ethanol transfer process plant isolated on dark ground. Horizontal arrangement, large silver cylindrical storage tank with yellow guardrail upper left, two identical blue centrifugal motor pump skids in parallel in center foreground, small buffer vessels and metering valve group at right, connected by orderly and clearly separated elbows of stainless piping with bright mint green bands and overhead steel pipe rack across back. Realistic steel reflections, restrained cyan work lighting, soft contact shadows, crisp silhouette. Spacious negative spaces between units for live overlays. Plant spans central 80% width, clear 12% dark margins, fully in frame. No skyline, no unnecessary buildings, no graphical overlays. Absolutely no letters, writing, labels, numbers, signs, logos, watermark, people or text anywhere."
+  },
+  {
+    "name": "minimap-topdown",
+    "width": 1200,
+    "height": 900,
+    "kb": 250,
+    "prompt": "Landscape 4:3 tactical minimap for an industrial game. EXACT 90-degree orthographic plan view straight down. Crisp, elegant, minimal vector-like CAD linework on flat dark slate #0E1B28 background, desaturated slate-blue and grey outlines and low contrast fills. Perimeter fence, thin fire lanes and road system around blueprints of a chemical plant. Circular storage tanks grouped at far left, central large rectangular pump house floor with two long parallel horizontal pump lines and valves in middle, pipe corridor horizontally along top, narrow loading bays on far right, clear vehicle route around. Full-bleed map, unmarked. No icons or arrows, no map pins, no UI, no perspective, no grid, no legend. Absolutely no letters, writing, labels, numbers, signs, logos, watermark, people or text anywhere."
+  },
+  {
+    "name": "login-hero",
+    "width": 1920,
+    "height": 1080,
+    "kb": 450,
+    "prompt": "Wide landscape 16:9 architectural photography. Bright, pristine modern ethanol chemical plant on a clear spring morning. Low drone angle, beautiful monumental silver white cylindrical tanks with guardrails at left, intricate polished stainless steel pipe bridges, immaculate paved industrial road, trimmed green planting, expansive pale blue sky and wispy white clouds, subtle atmospheric softness. Cluster interest in left 60%, keep upper sky airy, gently fade out to airy white haze on the right. Editorial, photoreal, clean, luminous. Absolutely no letters, writing, labels, numbers, signs, logos, watermark, people or text anywhere."
+  },
+  {
+    "name": "equip/equip-tank",
+    "width": 800,
+    "height": 600,
+    "kb": 160,
+    "prompt": "4:3 landscape industrial equipment catalogue photograph, centered clear view of a pristine large silver vertical internal floating roof ethanol tank with a vent and yellow top guardrails, external spiral stair, clear pale blue sky. Natural diffused daylight, realistic silver metal, blue and soft grey color palette, exceptional clarity. Absolutely no letters, writing, labels, numbers, signs, logos, watermark, people or text anywhere."
+  },
+  {
+    "name": "equip/equip-pump",
+    "width": 800,
+    "height": 600,
+    "kb": 160,
+    "prompt": "4:3 landscape industrial equipment catalogue photograph, centered clear view of a pair of industrial blue explosion-proof centrifugal transfer pump skids, stainless flanges and pipework inside a clean steel framed open pump shed. Natural diffused daylight, realistic silver metal, blue and soft grey color palette, exceptional clarity. Absolutely no letters, writing, labels, numbers, signs, logos, watermark, people or text anywhere."
+  },
+  {
+    "name": "equip/equip-valve-gauge",
+    "width": 800,
+    "height": 600,
+    "kb": 160,
+    "prompt": "4:3 landscape industrial equipment catalogue photograph, centered clear view of a closeup of a white-faced stainless pressure gauge with plain black ticks, a single red needle and no numerals, on stainless piping next to a pneumatic control valve with a handwheel. Natural diffused daylight, realistic silver metal, blue and soft grey color palette, exceptional clarity. Absolutely no letters, writing, labels, numbers, signs, logos, watermark, people or text anywhere."
+  },
+  {
+    "name": "equip/equip-safety-valve",
+    "width": 800,
+    "height": 600,
+    "kb": 160,
+    "prompt": "4:3 landscape industrial equipment catalogue photograph, centered clear view of a closed spring loaded pressure safety relief valve on a pipe with a connected outlet pipe and an adjacent explosion-proof gas sensor probe. Natural diffused daylight, realistic silver metal, blue and soft grey color palette, exceptional clarity. Absolutely no letters, writing, labels, numbers, signs, logos, watermark, people or text anywhere."
+  }
+]

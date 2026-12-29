@@ -20,12 +20,12 @@ export class Motion{
   this.jump={age:0,x:this.vx,z:this.vz}
   return true
  }
- advance(dt,w,a,yaw,limited,room){
+ advance(dt,w,a,yaw,limited,room,boost=false){
   const j=this.jump
   if(limited)this.release()
-  const sprint=this.fast&&w>0&&!limited
+  const sprint=(this.fast||boost)&&w>0&&!limited
   this.run=Math.max(0,Math.min(1,this.run+dt*(sprint?5:-7)))
-  const speed=(room?1.32:1.65)+this.run*(room?1.63:2.06)
+  const speed=(room?2.2:3.3)+this.run*(room?1.3:2.3)
   this.settle=Math.max(0,this.settle-dt)
   const c=Math.cos(yaw),s=Math.sin(yaw)
   if(j){

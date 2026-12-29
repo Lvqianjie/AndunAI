@@ -93,5 +93,11 @@ data: {"error_code":"COACH_TIMEOUT","message":"AI 追问超时，请重试"}
 | POST | `/api/admin/cases/:id/validate` | 调 `validateCaseGraph` 执行 Schema + 图连通性 + 无头试跑 |
 | POST | `/api/admin/cases/:id/publish` | 校验通过后发布为 `published` 并归档旧版本 |
 | GET / PATCH | `/api/admin/ai-config` | 模型路由、超时上限、Skill 白名单、禁用词库配置 |
+| GET / POST | `/api/admin/kb/versions` | 列表/新建知识版本草稿（`kb_versions`） |
+| GET / POST / PATCH / DELETE | `/api/admin/kb/versions/:vid/assets` | 知识资产 CRUD（规程条款/标准/工艺卡片/案例图+`annotations_json`/题库/`answer_key`/`rubric` 及隔离标志） |
+| POST | `/api/admin/kb/versions/:vid/uploads/presign` | 获取案例图/标准标注图直传预签名 URL |
+| GET | `/api/admin/kb/versions/:vid/diff` | 返回草稿与线上已发布版本的条目 Diff 及隔离开关误配预警（如 `answer_key`/`rubric` 误开给 Coach/exam） |
+| POST | `/api/admin/kb/versions/:vid/publish` | 校验并发布为不可变 `published` 版本（阻断隔离误配），生成 `content_hash` 并写入 `audit_logs` |
+| GET | `/api/admin/health/preflight` | 一键考前体检：返回 DB / Redis / MinIO / AI 上游连通性、当前 `kb_version` 与案例无头试跑状态 |
 | POST | `/api/admin/eval-suite/run` | 触发离线回归评测并返回一致率/复核率/泄题率 |
-| GET | `/api/admin/audit` | 检索 `ai_invocations`（含 `prompt_version` / `skill_content_hash`）与 `audit_logs` |
+| GET | `/api/admin/audit` | 检索 `ai_invocations`（含 `prompt_version` / `skill_content_hash` / `kb_version` / Token 消耗）与 `audit_logs` |

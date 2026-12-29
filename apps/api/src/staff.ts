@@ -9,6 +9,8 @@ import {app,teacher,admin,attempt,mutate,shareRead,conflict,reject,invalid,audit
 import {images,picture} from './storage'
 import {mode,role,verdict,change,text} from '@andun/shared-schema'
 import {criteria,validateCaseGraph,getSignalsAt} from '@andun/sim-engine'
+import {preflight} from './knowledge'
+import {eligible} from './eligibility'
 import {texture} from './student'
 const t='/api/teacher/',a='/api/admin/',member=" join class_members m on m.class_id=t.class_id and m.user_id=$1 and m.role='teacher' "
 const classes=(user:string)=>rows("select c.* from classes c join class_members m on m.class_id=c.id where m.user_id=$1 and m.role='teacher'",[user])
@@ -18,11 +20,12 @@ app.post(t+'tasks',teacher,async(req:any)=>{
  const x=z.object({title:text,class_id:z.string().uuid(),case_version_id:z.string().uuid(),mode,course:text,duration:z.number().int().min(1).max(720),variant:z.boolean(),release:z.boolean(),start_at:z.string().datetime().nullable(),end_at:z.string().datetime().nullable()}).parse(req.body)
  if(x.end_at&&Date.parse(x.end_at)<=Date.parse(x.start_at??new Date().toISOString()))invalid()
  if(!(await classes(req.claims.sub)).some(c=>c.id===x.class_id))reject()
+ if(x.mode==='exam'&&!(await preflight()).ok)reject(409,'PREFLIGHT_FAILED','考前体检未通过，请联系管理员在工作流与评测中检查')
  return await one("insert into tasks(title,class_id,case_version_id,mode,task_code,config_json,created_by,start_at,end_at) select $1,$2,id,$4,$5,$6,$7,$8,$9 from case_versions where id=$3 and status='published' returning id,task_code",[x.title,x.class_id,x.case_version_id,x.mode,String(randomInt(100000,1000000)),{duration:x.duration,variant:x.variant,release:x.release,course:x.course},req.claims.sub,x.start_at,x.end_at])||invalid()
 })
 app.get(t+'reviews',teacher,async(req:any)=>{
- const filter=({failed:"a.ai_status='failed'",uncertain:"exists(select 1 from assessments where attempt_id=a.id and verdict='uncertain')",redline:'a.redline_failed',appeal:"exists(select 1 from appeals where attempt_id=a.id and status='open')",all:'true'} as Record<string,string>)[req.query.filter]??'a.needs_review'
- return shareRead("reviews:"+req.claims.sub+":"+filter,()=>rows("select a.id,a.version,a.task_id,a.role,a.status,a.ai_status,a.needs_review,a.redline_failed,a.rule_score,a.final_score,t.title,u.display_name from attempts a join users u on u.id=a.user_id join tasks t on t.id=a.task_id"+member+"where a.status<>'in_progress' and "+filter+" order by a.submitted_at desc limit 200",[req.claims.sub]))
+ const filter=({failed:"a.ai_status='failed'",uncertain:"exists(select 1 from assessments where attempt_id=a.id and verdict='uncertain')",redline:'a.redline_failed',appeal:"exists(select 1 from appeals where attempt_id=a.id and status='open')",safe:eligible,all:'true'} as Record<string,string>)[req.query.filter]??'a.needs_review'
+ return shareRead("reviews:"+req.claims.sub+":"+filter,()=>rows("select a.id,a.version,a.task_id,a.budget_block,a.role,exists(select 1 from appeals where attempt_id=a.id and status='open') appeal,exists(select 1 from assessments where attempt_id=a.id and verdict='uncertain') uncertain,("+eligible+") eligible,a.status,a.ai_status,a.needs_review,a.redline_failed,a.rule_score,a.final_score,t.title,u.display_name from attempts a join users u on u.id=a.user_id join tasks t on t.id=a.task_id"+member+"where a.status<>'in_progress' and "+filter+" order by a.redline_failed desc,appeal desc,uncertain desc,(a.ai_status='failed') desc,a.submitted_at desc limit 200",[req.claims.sub]))
 })
 const review=t+'attempts/:id/'
 app.get(review+'images',teacher,images)
@@ -67,11 +70,16 @@ app.post(t+'cases',teacher,async(req:any)=>{
  })
 })
 app.get(a+'cases',admin,async()=>rows(caseSql+' order by version desc'))
-for(const op of ['validate','publish'])app.post(a+'cases/:id/'+op,admin,async(req:any)=>{
+for(const op of ['validate','publish','archive'])app.post(a+'cases/:id/'+op,admin,async(req:any)=>{
  const result=await tx(async c=>{
  await c.query('select pg_advisory_xact_lock(91283)')
  const v=await one(caseSql+' where c.id=$1 for update of c',[req.params.id],c)
  if(!v)reject(404,'NOT_FOUND','题本不存在')
+ if(op==='archive'){
+ if(v.status!=='draft')conflict()
+ await c.query("update case_versions set status='archived',revision=revision+1 where id=$1",[v.id])
+ return {ok:true,errors:[]}
+ }
  const errors=[...validateCaseGraph(v.schema_json).errors,...validateCaseGraph(v.schema_json,v.override_json??{}).errors]
  if(op==='publish'){
  if(errors.length)reject(409,'CASE_GRAPH_INVALID','题本校验未通过')
@@ -82,7 +90,7 @@ for(const op of ['validate','publish'])app.post(a+'cases/:id/'+op,admin,async(re
  }
  return {ok:!errors.length,errors}
  })
- if(op==='publish')await audit(req,op,'case',req.params.id,{})
+ if(op!=='validate')await audit(req,op,'case',req.params.id,{})
  return result
 })
 app.get(a+'users',admin,async()=>({users:await rows('select id,account,display_name,role,is_active,version from users order by account'),classes:await rows('select id,name from classes')}))
@@ -102,18 +110,19 @@ app.post(a+'users',admin,async(req:any)=>{
  return {ids}
 })
 app.patch(a+'users',admin,async(req:any)=>{
- const u=z.object({id:z.string().uuid(),role,is_active:z.boolean(),version:z.number().int()}).parse(req.body)
+ const u=z.object({id:z.string().uuid(),role,is_active:z.boolean(),class_id:z.string().uuid().optional(),version:z.number().int()}).parse(req.body)
  if(u.id===req.claims.sub)reject()
  await tx(async c=>{
  if(!await one('update users set role=$1,is_active=$2,version=version+1 where id=$3 and version=$4 returning id',[u.role,u.is_active,u.id,u.version],c))conflict()
  await c.query(u.role==='admin'?'delete from class_members where user_id=$1':'update class_members set role=$2 where user_id=$1',u.role==='admin'?[u.id]:[u.id,u.role])
+ if(u.class_id&&u.role!=='admin')await c.query('insert into class_members values($1,$2,$3) on conflict(class_id,user_id) do update set role=excluded.role',[u.class_id,u.id,u.role])
  })
  await audit(req,'update','users',u.id,u)
  return {ok:true}
 })
 app.get(a+'ai-config',admin,async()=>({...await one('select version,config from settings where id=1'),offline_eval:process.env.ANDUN_PUBLIC!=='1',thinking:env.DEEPSEEK_THINKING,api_key_set:!!env.DEEPSEEK_API_KEY}))
 app.patch(a+'ai-config',admin,async(req:any)=>{
- const x=z.object({version:z.number().int(),config:z.object({model:z.string().regex(/^deepseek-[a-z0-9.-]+$/),coach_ms:z.number().int().min(100).max(5000),grader_ms:z.number().int().min(100).max(15000),banned:z.array(text),skills:z.array(z.enum(['coach','grader']))}).strict()}).parse(req.body)
+ const x=z.object({version:z.number().int(),config:z.object({model:z.string().regex(/^deepseek-[a-z0-9.-]+$/),coach_ms:z.number().int().min(100).max(5000),grader_ms:z.number().int().min(100).max(15000),daily_tokens:z.number().int().min(0).max(100000000),coach_per_hour:z.number().int().min(0).max(500),banned:z.array(text),skills:z.array(z.enum(['coach','grader']))}).strict()}).parse(req.body)
  if(!await one('update settings set config=$1,version=version+1 where id=1 and version=$2 returning version',[x.config,x.version]))conflict()
  await audit(req,'update','ai-config','1',x)
  return {ok:true}
@@ -129,6 +138,8 @@ app.get(a+'eval-suite/run',admin,async(req:any)=>{
  return {status:await job?.getState(),report}
 })
 app.get(a+'audit',admin,async(req:any)=>{
- const [logs,invocations]=await Promise.all([rows('select * from audit_logs order by created_at desc limit 100'),rows('select * from ai_invocations where ($1::text is null or prompt_version=$1) and ($2::text is null or skill_content_hash=$2) order by created_at desc limit 150',[req.query.prompt_version,req.query.skill_content_hash])])
- return {logs,invocations}
+ const [logs,invocations]=await Promise.all([rows('select * from audit_logs order by created_at desc limit 100'),rows('select * from ai_invocations where ($1::text is null or prompt_version=$1) and ($2::text is null or skill_content_hash=$2) and ($3::text is null or kb_version=$3) order by created_at desc limit 150',[req.query.prompt_version,req.query.skill_content_hash,req.query.kb_version])])
+ const stats=await one(`select count(*) filter(where needs_review) pending,count(*) total from attempts where status<>'in_progress'`)
+ const agreement=await one(`select round(avg((h.verdict=b.verdict)::int)*100,1) pct from assessments h join assessments b using(attempt_id,rubric_item_id) where h.layer='teacher' and b.layer='ai'`)
+ return {logs,invocations,stats,agreement:agreement.pct}
 })

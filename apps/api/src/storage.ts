@@ -4,10 +4,10 @@ import {readFile} from 'node:fs/promises'
 import {env,path} from '../../../packages/runtime/src/env'
 import {attempt,reject,id} from './core'
 import {digest} from '../../../packages/skills-registry/src/index'
-const client=new S3Client({endpoint:env.S3_ENDPOINT,region:'us-east-1',forcePathStyle:true,credentials:{accessKeyId:env.S3_ACCESS_KEY,secretAccessKey:env.S3_SECRET_KEY},requestChecksumCalculation:'WHEN_REQUIRED'})
-const Bucket=env.S3_BUCKET
+export const client=new S3Client({endpoint:env.S3_ENDPOINT,region:'us-east-1',forcePathStyle:true,credentials:{accessKeyId:env.S3_ACCESS_KEY,secretAccessKey:env.S3_SECRET_KEY},requestChecksumCalculation:'WHEN_REQUIRED'})
+export const Bucket=env.S3_BUCKET
 export const mediaTicket=(key:string)=>process.env.ANDUN_QUEUE_PREFIX+':media:'+key
-async function publicUrl(signed:string,method:'PUT'|'GET',ttl:number){
+export async function publicUrl(signed:string,method:'PUT'|'GET',ttl:number){
  if(process.env.ANDUN_PUBLIC!=='1')return signed
  const {redis}=await import('../../../packages/runtime/src/queue')
  const key=id()
@@ -25,27 +25,24 @@ export const picture=async(Key:string)=>publicUrl(await getSignedUrl(client,new 
 export async function images(req:any){
  const a=await attempt(req)
  if(a.status==='in_progress'||req.claims.role==='student'&&a.mode!=='train')reject()
- const dir='packages/skills-registry/kb/',manifest=JSON.parse(await readFile(path(dir,'manifest.json'),'utf8'))
- const read=async(file:string)=>{
- const name=dir+'visual-examples/'+file
+ const entries=(await snapshot(a.kb_version_id)).assets.filter(x=>x.asset_type==='visual_example'&&x.media_url).map(x=>({image:x.title,objects:x.annotations_json,key:x.media_url!}))
+ const {view,sample}=req.query??{}
+ const withImage=async({key,...info}:typeof entries[number])=>({...info,src:await mediaSource(key)})
+ if(view==='index')return entries.map(({key,...info})=>info)
+ if(view==='image'){
+ if(typeof sample!=='string'||!/^\d{1,4}$/.test(sample)||!entries[Number(sample)])return reject(400,'VALIDATION_ERROR','对照图序号无效')
+ return withImage(entries[Number(sample)])
+ }
+ return Promise.all(entries.map(withImage))
+}
+import {snapshot} from '../../../packages/runtime/src/knowledge'
+export async function mediaSource(key:string){
+ if(!key.startsWith('seed/'))return picture(key)
+ const name='packages/skills-registry/kb/visual-examples/'+key.slice(5)
+ const manifest=JSON.parse(await readFile(path('packages/skills-registry/kb/manifest.json'),'utf8'))
  const registered=manifest.files.find(f=>f.path===name)
  if(!registered)reject()
  const data=await readFile(path(name))
  if(digest(data)!==registered.sha256)throw Error('KB_INTEGRITY_ERROR')
- return data
- }
- const groups=await Promise.all(['images','course','rendered'].map(async group=>{
- const info=JSON.parse((await read(group+'/annotation.json')).toString('utf8'))
- return info.samples.map((sample:any)=>({group,sample}))
- }))
- const entries=groups.flat()
- const withImage=async({group,sample}:any)=>({...sample,src:'data:image/'+(sample.image.endsWith('.png')?'png':'jpeg')+';base64,'+(await read(group+'/'+sample.image)).toString('base64')})
- const {view,sample}=req.query??{}
- if(view==='index')return entries.map(({sample})=>sample)
- if(view==='image'){
- if(typeof sample!=='string'||!/^(?:0|[1-9][0-9]{0,2})$/.test(sample)||!entries[Number(sample)])return reject(400,'VALIDATION_ERROR','对照图序号无效')
- return withImage(entries[Number(sample)])
- }
- if(process.env.ANDUN_PUBLIC==='1')return entries.map(({sample})=>sample)
- return Promise.all(entries.map(withImage))
+ return 'data:image/'+(name.endsWith('.png')?'png':'jpeg')+';base64,'+data.toString('base64')
 }

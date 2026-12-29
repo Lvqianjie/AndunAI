@@ -202,3 +202,41 @@ LEFT JOIN attempts a ON a.task_id = t.id
 GROUP BY t.class_id, t.id;
 
 CREATE UNIQUE INDEX idx_mv_class_task_stats ON mv_class_task_stats(class_id, task_id);
+
+-- 12. 可管理知识资产版本与条目（零向量库，纯提示词确定性注入）
+CREATE TABLE kb_versions (
+  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  version_code TEXT NOT NULL UNIQUE,
+  status       TEXT NOT NULL CHECK (status IN ('draft', 'published', 'archived')),
+  content_hash TEXT,
+  summary      TEXT NOT NULL DEFAULT '',
+  created_by   UUID NOT NULL REFERENCES users(id),
+  published_by UUID REFERENCES users(id),
+  published_at TIMESTAMPTZ,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE kb_assets (
+  id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  kb_version_id    UUID NOT NULL REFERENCES kb_versions(id) ON DELETE CASCADE,
+  kb_ref           TEXT NOT NULL,
+  asset_type       TEXT NOT NULL CHECK (asset_type IN ('regulation', 'standard', 'process_card', 'sop', 'hazard_case', 'visual_example', 'question', 'answer_key', 'rubric')),
+  title            TEXT NOT NULL,
+  content_text     TEXT NOT NULL DEFAULT '',
+  media_url        TEXT,
+  annotations_json JSONB NOT NULL DEFAULT '[]'::jsonb,
+  case_codes       TEXT[] NOT NULL DEFAULT '{}',
+  device_tags      TEXT[] NOT NULL DEFAULT '{}',
+  hazard_tags      TEXT[] NOT NULL DEFAULT '{}',
+  applicable_roles TEXT[] NOT NULL DEFAULT '{operator,safety}',
+  allow_in_coach   BOOLEAN NOT NULL DEFAULT FALSE,
+  allow_in_exam    BOOLEAN NOT NULL DEFAULT FALSE,
+  allow_in_grader  BOOLEAN NOT NULL DEFAULT TRUE,
+  content_hash     TEXT NOT NULL,
+  updated_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (kb_version_id, kb_ref)
+);
+
+CREATE INDEX idx_kb_assets_filter ON kb_assets(kb_version_id, asset_type, allow_in_coach, allow_in_exam);
+CREATE INDEX idx_kb_assets_device ON kb_assets USING GIN (device_tags);
+CREATE INDEX idx_kb_assets_hazard ON kb_assets USING GIN (hazard_tags);

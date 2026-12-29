@@ -60,7 +60,7 @@ export class Video {
  }
  update(ms,r,seated){
   if(this.pending||this.site.life.signal.aborted)return false
-  this.pending=true;this.paint(ms,r,seated).catch(()=>this.site.on("miss","摄像信号中断")).finally(()=>this.pending=false)
+  this.pending=true;this.paint(ms,r,seated).catch(()=>this.site.on?.("miss","摄像信号中断")).finally(()=>this.pending=false)
   return false
  }
  async paint(ms,r,seated){

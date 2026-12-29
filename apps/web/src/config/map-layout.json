@@ -1,0 +1,690 @@
+{
+  "version": "1.0",
+  "assets": {
+    "pfd_base": "/visual/pfd-isometric-base.webp",
+    "minimap_base": "/visual/minimap-topdown.webp"
+  },
+  "zones": [
+    {
+      "id": "tank_area",
+      "label": "储罐区",
+      "minimap_bounds": [
+        0.05,
+        0.29,
+        0.24,
+        0.45
+      ]
+    },
+    {
+      "id": "pump_area",
+      "label": "外输泵房",
+      "minimap_bounds": [
+        0.33,
+        0.32,
+        0.46,
+        0.42
+      ]
+    },
+    {
+      "id": "rack_area",
+      "label": "管廊带",
+      "minimap_bounds": [
+        0.1,
+        0.14,
+        0.75,
+        0.14
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "tag": "LT-101",
+      "label": "T-101 液位",
+      "zone": "tank_area",
+      "pfd_xy": [
+        0.17,
+        0.42
+      ],
+      "minimap_xy": [
+        0.106,
+        0.37
+      ],
+      "three_pos": [
+        -5.756,
+        12.636,
+        -17.66
+      ],
+      "three_preset": {
+        "pos": [
+          -6.65,
+          12.85,
+          -17.56
+        ],
+        "target": [
+          -5.756,
+          12.636,
+          -17.66
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-tank.webp"
+    },
+    {
+      "tag": "LT-102",
+      "label": "T-102 液位",
+      "zone": "tank_area",
+      "pfd_xy": [
+        0.764,
+        0.56
+      ],
+      "minimap_xy": [
+        0.222,
+        0.66
+      ],
+      "three_pos": [
+        7.544,
+        12.266,
+        -17.66
+      ],
+      "three_preset": {
+        "pos": [
+          6.65,
+          12.48,
+          -17.56
+        ],
+        "target": [
+          7.544,
+          12.266,
+          -17.66
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-tank.webp"
+    },
+    {
+      "tag": "PSV-102",
+      "label": "罐顶安全阀",
+      "zone": "tank_area",
+      "pfd_xy": [
+        0.18,
+        0.16
+      ],
+      "minimap_xy": [
+        0.225,
+        0.365
+      ],
+      "three_pos": [
+        -5.93,
+        11.7,
+        -15.92
+      ],
+      "three_preset": {
+        "pos": [
+          -6.65,
+          12.85,
+          -17.56
+        ],
+        "target": [
+          -5.93,
+          11.7,
+          -15.92
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-safety-valve.webp"
+    },
+    {
+      "tag": "LSLL-101",
+      "label": "低低液位联锁",
+      "zone": "tank_area",
+      "pfd_xy": [
+        0.117,
+        0.588
+      ],
+      "minimap_xy": [
+        0.108,
+        0.666
+      ],
+      "three_pos": [
+        -6.65,
+        11.35,
+        -16.9
+      ],
+      "three_preset": {
+        "pos": [
+          -6.65,
+          12.85,
+          -17.56
+        ],
+        "target": [
+          -6.65,
+          11.35,
+          -16.9
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-tank.webp"
+    },
+    {
+      "tag": "P-101A",
+      "label": "外输泵 A",
+      "zone": "pump_area",
+      "pfd_xy": [
+        0.375,
+        0.663
+      ],
+      "minimap_xy": [
+        0.42,
+        0.47
+      ],
+      "three_pos": [
+        -3,
+        1,
+        2.18
+      ],
+      "three_preset": {
+        "pos": [
+          -3,
+          1.61,
+          4.89
+        ],
+        "target": [
+          -3,
+          1,
+          2.18
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-pump.webp"
+    },
+    {
+      "tag": "P-101B",
+      "label": "外输泵 B",
+      "zone": "pump_area",
+      "pfd_xy": [
+        0.53,
+        0.718
+      ],
+      "minimap_xy": [
+        0.42,
+        0.6
+      ],
+      "three_pos": [
+        3.5,
+        1,
+        2.18
+      ],
+      "three_preset": {
+        "pos": [
+          3.5,
+          1.61,
+          4.89
+        ],
+        "target": [
+          3.5,
+          1,
+          2.18
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-pump.webp"
+    },
+    {
+      "tag": "PI-101A",
+      "label": "A 泵出口表压",
+      "zone": "pump_area",
+      "pfd_xy": [
+        0.449,
+        0.42
+      ],
+      "minimap_xy": [
+        0.514,
+        0.47
+      ],
+      "three_pos": [
+        -1.586,
+        2.393,
+        2.629
+      ],
+      "three_preset": {
+        "pos": [
+          -1.58,
+          1.61,
+          4.89
+        ],
+        "target": [
+          -1.586,
+          2.393,
+          2.629
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-valve-gauge.webp"
+    },
+    {
+      "tag": "PI-101B",
+      "label": "B 泵出口表压",
+      "zone": "pump_area",
+      "pfd_xy": [
+        0.59,
+        0.46
+      ],
+      "minimap_xy": [
+        0.514,
+        0.6
+      ],
+      "three_pos": [
+        4.914,
+        2.393,
+        2.629
+      ],
+      "three_preset": {
+        "pos": [
+          4.92,
+          1.61,
+          4.89
+        ],
+        "target": [
+          4.914,
+          2.393,
+          2.629
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-valve-gauge.webp"
+    },
+    {
+      "tag": "TT-101",
+      "label": "轴承温度",
+      "zone": "pump_area",
+      "pfd_xy": [
+        0.354,
+        0.626
+      ],
+      "minimap_xy": [
+        0.379,
+        0.41
+      ],
+      "three_pos": [
+        -2.37,
+        0.89,
+        2.46
+      ],
+      "three_preset": {
+        "pos": [
+          -2.37,
+          1.61,
+          4.14
+        ],
+        "target": [
+          -2.37,
+          0.89,
+          2.46
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-pump.webp"
+    },
+    {
+      "tag": "VT-101",
+      "label": "轴承振动",
+      "zone": "pump_area",
+      "pfd_xy": [
+        0.394,
+        0.604
+      ],
+      "minimap_xy": [
+        0.436,
+        0.41
+      ],
+      "three_pos": [
+        -2.37,
+        1.005,
+        2.46
+      ],
+      "three_preset": {
+        "pos": [
+          -2.62,
+          1.61,
+          4.14
+        ],
+        "target": [
+          -2.37,
+          1.005,
+          2.46
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-pump.webp"
+    },
+    {
+      "tag": "GD-101",
+      "label": "泵区气体检测",
+      "zone": "pump_area",
+      "pfd_xy": [
+        0.458,
+        0.72
+      ],
+      "minimap_xy": [
+        0.57,
+        0.67
+      ],
+      "three_pos": [
+        0.69,
+        0.86,
+        3.081
+      ],
+      "three_preset": {
+        "pos": [
+          0.69,
+          1.61,
+          4.89
+        ],
+        "target": [
+          0.69,
+          0.86,
+          3.081
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-safety-valve.webp"
+    },
+    {
+      "tag": "FL-101",
+      "label": "出口法兰",
+      "zone": "pump_area",
+      "pfd_xy": [
+        0.432,
+        0.55
+      ],
+      "minimap_xy": [
+        0.48,
+        0.39
+      ],
+      "three_pos": [
+        -1.938,
+        1.65,
+        2.457
+      ],
+      "three_preset": {
+        "pos": [
+          -1.95,
+          1.61,
+          4.12
+        ],
+        "target": [
+          -1.938,
+          1.65,
+          2.457
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-pump.webp"
+    },
+    {
+      "tag": "L-101",
+      "label": "乙醇出料管",
+      "zone": "rack_area",
+      "pfd_xy": [
+        0.323,
+        0.571
+      ],
+      "minimap_xy": [
+        0.357,
+        0.223
+      ],
+      "three_pos": [
+        3.52,
+        2.94,
+        -0.72
+      ],
+      "three_preset": {
+        "pos": [
+          2.85,
+          1.61,
+          3.75
+        ],
+        "target": [
+          3.52,
+          2.94,
+          -0.72
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-valve-gauge.webp"
+    },
+    {
+      "tag": "PSV-101",
+      "label": "出口安全阀",
+      "zone": "rack_area",
+      "pfd_xy": [
+        0.496,
+        0.241
+      ],
+      "minimap_xy": [
+        0.567,
+        0.223
+      ],
+      "three_pos": [
+        -1.12,
+        3.58,
+        -0.72
+      ],
+      "three_preset": {
+        "pos": [
+          -0.38,
+          1.61,
+          3.7
+        ],
+        "target": [
+          -1.12,
+          3.58,
+          -0.72
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-safety-valve.webp"
+    },
+    {
+      "tag": "FT-101",
+      "label": "外输流量",
+      "zone": "rack_area",
+      "pfd_xy": [
+        0.807,
+        0.43
+      ],
+      "minimap_xy": [
+        0.665,
+        0.222
+      ],
+      "three_pos": [
+        6.634,
+        3.561,
+        -0.529
+      ],
+      "three_preset": {
+        "pos": [
+          6.6,
+          1.61,
+          4.2
+        ],
+        "target": [
+          6.634,
+          3.561,
+          -0.529
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-valve-gauge.webp"
+    },
+    {
+      "tag": "PT-101",
+      "label": "外输总管压力",
+      "zone": "rack_area",
+      "pfd_xy": [
+        0.86,
+        0.442
+      ],
+      "minimap_xy": [
+        0.754,
+        0.222
+      ],
+      "three_pos": [
+        7.68,
+        3.561,
+        -0.529
+      ],
+      "three_preset": {
+        "pos": [
+          7.82,
+          1.61,
+          3.69
+        ],
+        "target": [
+          7.68,
+          3.561,
+          -0.529
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-valve-gauge.webp"
+    },
+    {
+      "tag": "GD-102",
+      "label": "管廊气体检测",
+      "zone": "rack_area",
+      "pfd_xy": [
+        0.902,
+        0.641
+      ],
+      "minimap_xy": [
+        0.817,
+        0.222
+      ],
+      "three_pos": [
+        8,
+        0.86,
+        3.141
+      ],
+      "three_preset": {
+        "pos": [
+          8,
+          1.61,
+          4.89
+        ],
+        "target": [
+          8,
+          0.86,
+          3.141
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-safety-valve.webp"
+    },
+    {
+      "tag": "FV-101",
+      "label": "出口调节阀",
+      "zone": "pump_area",
+      "pfd_xy": [
+        0.827,
+        0.694
+      ],
+      "minimap_xy": [
+        0.611,
+        0.47
+      ],
+      "three_pos": [
+        5.4,
+        3.62,
+        -0.72
+      ],
+      "three_preset": {
+        "pos": [
+          5.86,
+          1.61,
+          3.92
+        ],
+        "target": [
+          5.4,
+          3.62,
+          -0.72
+        ]
+      },
+      "equip_thumb": "/visual/equip/equip-valve-gauge.webp"
+    }
+  ],
+  "pipes": [
+    {
+      "id": "feed",
+      "medium": "ethanol",
+      "color": "#22C55E",
+      "points_pfd": [
+        [
+          0.256,
+          0.527
+        ],
+        [
+          0.323,
+          0.571
+        ],
+        [
+          0.432,
+          0.608
+        ],
+        [
+          0.449,
+          0.42
+        ],
+        [
+          0.449,
+          0.315
+        ],
+        [
+          0.496,
+          0.241
+        ]
+      ]
+    },
+    {
+      "id": "export",
+      "medium": "ethanol",
+      "color": "#22C55E",
+      "points_pfd": [
+        [
+          0.496,
+          0.241
+        ],
+        [
+          0.805,
+          0.339
+        ],
+        [
+          0.807,
+          0.43
+        ],
+        [
+          0.86,
+          0.442
+        ],
+        [
+          0.86,
+          0.674
+        ],
+        [
+          0.827,
+          0.694
+        ]
+      ]
+    },
+    {
+      "id": "standby",
+      "medium": "ethanol",
+      "color": "#22C55E",
+      "points_pfd": [
+        [
+          0.432,
+          0.608
+        ],
+        [
+          0.586,
+          0.645
+        ],
+        [
+          0.59,
+          0.46
+        ],
+        [
+          0.59,
+          0.345
+        ],
+        [
+          0.64,
+          0.276
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+.play,
+.station {
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b1622;
+  color: white;
+}
+.station {
+  position: relative;
+  isolation: isolate;
+}
+.station > .embedded,
+.station > .embedded .viewport:not(.seated) {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: 0;
+}
+.embedded > .controls,
+.embedded .hint,
+.embedded .hud:not(:has(button)),
+.embedded .device {
+  display: none;
+}
+.menus > .embedded > .controls {
+  display: flex;
+  position: fixed;
+  z-index: 35;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0d1d30;
+  padding: 12px;
+  border-radius: 14px;
+  width: max-content;
+}
+.strip,
+.mini,
+.slots button,
+.warm,
+.popup {
+  color: #edfaff;
+  background: #0d2135df;
+  border: 1px solid #9fbcca50;
+  border-radius: 14px;
+  box-shadow: 0 6px 22px #01142329;
+  backdrop-filter: blur(13px);
+}
+.strip,
+.slots,
+.mini,
+.warm,
+.near,
+.pfdTools {
+  position: absolute;
+  z-index: 3;
+}
+.strip button,
+.popup button {
+  background: #25435d;
+  color: #e5f6ff;
+  border-color: #ffffff15;
+}
+.strip button:hover,
+.popup button:hover,
+.slots .selected {
+  background: #096f87;
+  border-color: #52deca;
+}
+.top {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 4px 6px 4px 20px;
+  white-space: nowrap;
+}
+.top span {
+  color: #94f5e3;
+  margin: 0 9px;
+}
+.top button {
+  display: flex;
+  align-items: center;
+  padding: 7px 12px;
+}
+.top button:last-child,
+.popup button:not(.secondary, .close, .pin) {
+  background: #057a77;
+}
+.mini {
+  right: 20px;
+  top: 82px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.mini span {
+  display: block;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.slots {
+  bottom: 22px;
+  right: 22px;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+.slots button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+}
+.slots .bag {
+  animation: bag 0.32s ease-out;
+}
+.bag .tag {
+  color: #5ef4c8;
+  background: #0e474e;
+}
+@keyframes bag {
+  from {
+    transform: translateY(-14px);
+  }
+}
+.radio {
+  bottom: 22px;
+  left: 22px;
+  width: 322px;
+  padding: 13px 17px;
+  line-height: 1.85;
+  cursor: pointer;
+  animation: fade 9s forwards;
+}
+.radio.talk,
+.radio:hover {
+  width: 380px;
+  animation: none;
+}
+.radio b,
+.near b {
+  color: #8af6e2;
+}
+.radio small {
+  float: right;
+}
+.radio input {
+  width: 100%;
+  margin: 8px 0;
+}
+.messages {
+  max-height: 90px;
+  overflow: auto;
+  font-size: 12px;
+}
+.talk .messages {
+  max-height: 40vh;
+  font-size: 14px;
+}
+.talk {
+  cursor: default;
+}
+.connect {
+  z-index: 55;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  color: #ffcd86;
+}
+@keyframes fade {
+  0%,
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.52;
+  }
+}
+.warm.guideDesk {
+  bottom: 4%;
+}
+.warm {
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  white-space: nowrap;
+}
+.reticle {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  text-shadow: 0 1px 4px #000;
+  font-size: 22px;
+}
+.near {
+  transform: translateX(-50%);
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+}
+.near.thermal {
+  box-shadow: 0 -68px 38px -26px #ff4000cf;
+}
+.near button {
+  margin-right: 5px;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #0005;
+  z-index: 22;
+  display: grid;
+  place-items: center;
+}
+.popup {
+  position: relative;
+  background: #102235f7;
+  padding: 26px;
+  width: min(540px, 94vw);
+  max-height: 86vh;
+  overflow: auto;
+}
+.popup h2 {
+  margin-top: 0;
+}
+.popup .row,
+.popup .pair {
+  margin: 10px 0;
+}
+.popup input,
+.popup textarea,
+.popup select,
+.radio input,
+.radio select {
+  background: #162e43;
+  border: 1px solid #35536a;
+  color: white;
+}
+.popup textarea {
+  min-height: 60px;
+}
+.popup table,
+.popup .console,
+.popup .lock {
+  background: transparent;
+  color: inherit;
+}
+.popup .console {
+  display: block;
+  margin: 0;
+  padding: 10px 0;
+}
+.popup .close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  font-size: 18px;
+}
+.popup details {
+  padding: 8px 0;
+}
+.popup td {
+  border-color: #ffffff20;
+}
+.map .popup {
+  width: 85vw;
+  height: 80vh;
+}
+.fullmap {
+  display: grid;
+  height: 100%;
+  grid-template-rows: 60px minmax(0, 1fr);
+  grid-template-columns: 1fr 240px;
+  gap: 12px;
+}
+.fullmap > .row {
+  grid-column: 1/3;
+}
+.fullmap h2 {
+  margin: 0;
+}
+.fullmap aside {
+  overflow: auto;
+  display: grid;
+  gap: 4px;
+}
+.fullmap aside button {
+  text-align: left;
+}
+.fullmap .plane {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  justify-self: center;
+  align-self: center;
+  width: min(100%, calc((80vh - 130px) * 1.3333));
+}
+.fullmap .pin {
+  min-width: 15px;
+  min-height: 15px;
+}
+.pfdTools {
+  top: 20px;
+  left: 20px;
+  padding: 3px;
+}
+.pfdTools button {
+  font-size: 12px;
+}
+.monitor {
+  position: absolute;
+  inset: 8% 5%;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.monitor.watching {
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 40;
+  background: #0c1929;
+  border-radius: 18px;
+  padding: 56px 12px 10px;
+  box-shadow: 0 0 0 100vmax #0008;
+}
+.monitor .viewport.seated {
+  height: calc(84vh - 70px);
+}
+.monitor .close {
+  position: absolute;
+  right: 13px;
+  top: 8px;
+}
+.camera.shade {
+  background: #02111abc;
+  padding: 0;
+  position: absolute;
+  display: grid;
+}
+.camera.shade > .popup {
+  width: 90vw;
+}
+.camera.shade .viewport {
+  height: 70vh;
+}
+.camera.shade .controls {
+  display: none;
+}
+.radial .popup {
+  width: 340px;
+  background: #091d32d6;
+  border-radius: 50%;
+}
+.radial .radial {
+  height: 280px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: 8px;
+}
+.radial .radial button {
+  border-radius: 24px;
+  height: 78px;
+}
+.process {
+  background-size: 100% 100%;
+  aspect-ratio: 16/9;
+  width: min(100vw, 166vh);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  transition: transform 0.42s ease-out;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent),
+    linear-gradient(transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+}
+.process svg,
+.plane svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.process button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-height: 40px;
+  min-width: 40px;
+}
+.process .meter {
+  background: #102537f5;
+  padding: 8px 12px;
+  border: 1px solid #55738e;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px #0004;
+  color: #d4e6f4;
+  font-size: 12px;
+  text-align: left;
+  z-index: 1;
+}
+.meter b {
+  font-size: 14px;
+  color: #73efd5;
+}
+.process .warning {
+  border-color: #ffbb5e;
+}
+.process .critical {
+  border-color: #f65b4f;
+}
+.lost b {
+  color: #b4bfcd;
+}
+.flow {
+  stroke-dasharray: 9 12;
+  animation: transfer 1.35s linear infinite;
+  filter: drop-shadow(0 1px 3px #00e889);
+}
+.quiet {
+  opacity: 0.3;
+}
+@keyframes transfer {
+  to {
+    stroke-dashoffset: -84;
+  }
+}
+.process button.lit,
+.process .meter:hover {
+  border-color: #64d6ff;
+  box-shadow: 0 0 0 3px #5badff50;
+}
+.spot {
+  background: transparent;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.spot:after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b1f9fe;
+  box-shadow: 0 0 0 4px #0d899889;
+  border: 1px solid #086070;
+}
+.spot:hover:after {
+  background: white;
+  box-shadow: 0 0 0 5px #218cdb;
+}
+.process .meter.critical b {
+  color: #ff9087;
+}
+.process .meter.warning b {
+  color: #ffc366;
+}
+@media (max-width: 1250px) {
+  .top {
+    left: 18px;
+    transform: none;
+  }
+  .pfdTools {
+    top: 80px;
+  }
+  .mini {
+    top: 74px;
+  }
+  .process {
+    width: 91vw;
+    left: 46%;
+    top: 52%;
+  }
+  .radio:not(.talk) {
+    width: 255px;
+  }
+  .process .meter {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .process .meter b {
+    font-size: 12px;
+  }
+}

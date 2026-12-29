@@ -21,7 +21,7 @@ try{
 }catch{steps.push({task:'measured',status:'failed'})}
 const [current,reports]=await Promise.all([source(),reportHashes()])
 if(initial.hash!==current.hash)steps.push({task:'unchanged_sources',status:'failed'})
-const report={run_id,source:current,reports,version:'verify-v2.0',date:'2026-12-18',status:steps.every(x=>x.status==='passed')?'passed':'blocked',steps}
+const report={run_id,source:current,reports,version:'verify-v2.0',date:new Date().toISOString().slice(0,10),status:steps.every(x=>x.status==='passed')?'passed':'blocked',steps}
 await writeFile(resolve('metrics/verify-report.json'),JSON.stringify(report,null,2)+'\n')
 console.log(JSON.stringify(report))
 if(report.status!=='passed')process.exitCode=1

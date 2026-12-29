@@ -6,7 +6,7 @@ assert(/^[a-z0-9-]{4,40}$/.test(tag))
 const out=join('.run','public','release-'+tag)
 await mkdir(dirname(out),{recursive:true})
 await mkdir(out)
-const deps=['@aws-sdk/client-s3','@aws-sdk/s3-request-presigner','bullmq','dotenv','fastify','ioredis','p-limit','pg','tsx','zod']
+const deps=['@aws-sdk/client-s3','@aws-sdk/s3-request-presigner','bullmq','dotenv','fastify','ioredis','p-limit','pg','sharp','tsx','zod']
 const dependencies=Object.fromEntries(await Promise.all(deps.map(async name=>{
  const pkg=JSON.parse(await readFile('node_modules/'+name+'/package.json','utf8'))
  assert.equal(pkg.name,name)
@@ -28,6 +28,7 @@ async function select(dir,pattern){
 await Promise.all([
  ...['apps/api','apps/ai-worker','packages/runtime','packages/sim-engine','packages/shared-schema','packages/skills-registry'].map(dir=>select(dir+'/src',/\.ts$/)),
  ...['coach','grader','common','kb'].map(dir=>select('packages/skills-registry/'+dir,/\.(md|txt|json|yaml|png|jpg)$/)),
+ select('apps/web/dist/visual',/\.webp$/),
  select('apps/web/dist/assets',/^[\w.-]+-[\w-]+\.(js|css|wasm)$/),
  select('apps/web/dist/packed',/^(?:(?:plant|control|inspector)\.glb|(?:floor|steel)\.ktx2)$/)
 ])

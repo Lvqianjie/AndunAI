@@ -1,3 +1,4 @@
+import {snapshot} from './knowledge'
 import {compileCase,getSignalsAt} from '../../sim-engine/src/index'
 import type {Context} from '../../skills-registry/src/pipeline'
 import {one,rows} from './db'
@@ -25,7 +26,7 @@ export async function context(id:string,seq?:number){
  const described=answers.join(' ').match(/[A-Z]{1,5}-\d+[AB]?/g)??[]
  const c=scenario(a),last=log.at(-1)
  const shot=getSignalsAt(c,last?.step??0,last?.signal_time??0,log)
- const ctx:Context={role:a.role,case_code:c.code,mode:a.mode,tags,hazards:[...new Set<string>(evidence.map(x=>x.hazard_category))],signals:Object.fromEntries(tags.map(k=>[k,shot.values[k]])),answer:[...evidence.map(x=>x.note),...answers].map(clean).slice(-20),contradiction:!!tags.length&&!!described.length&&!described.some(t=>tags.includes(t)),banned:settings.config.banned}
+ const ctx:Context={snapshot:await snapshot(a.kb_version_id),role:a.role,case_code:c.code,mode:a.mode,tags,hazards:[...new Set<string>(evidence.map(x=>x.hazard_category))],signals:Object.fromEntries(tags.map(k=>[k,shot.values[k]])),answer:[...evidence.map(x=>x.note),...answers,...(seq?log.filter(e=>e.op_type==='coach'&&e.payload.question).map(e=>e.payload.question):[])].map(clean).slice(-20),contradiction:!!tags.length&&!!described.length&&!described.some(t=>tags.includes(t)),banned:settings.config.banned}
  return {ctx,a,config:settings.config}
 }
 

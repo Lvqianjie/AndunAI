@@ -1,3 +1,5 @@
 import './student'
 import './staff'
+import './knowledge'
+import './classroom'
 export {app} from './core'

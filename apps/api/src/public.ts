@@ -11,13 +11,14 @@ import {mediaTicket} from './storage'
 import {rows} from '../../../packages/runtime/src/db'
 import {redis} from '../../../packages/runtime/src/queue'
 import {env,path} from '../../../packages/runtime/src/env'
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.svg':'image/svg+xml','.glb':'model/gltf-binary','.ktx2':'image/ktx2','.wasm':'application/wasm'}
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.glb':'model/gltf-binary','.ktx2':'image/ktx2','.wasm':'application/wasm'}
 const files=new Map<string,{content:Buffer,type:string,compressed?:Buffer}>()
 const dist=path('apps/web/dist')
 async function load(name:string){
  const type=types[extname(name)]
  if(!type)throw Error('Unknown file type')
- const content=await readFile(path(dist,name))
+ const source=await readFile(path(dist,name))
+ const content=name.endsWith('.html')?Buffer.from(source.toString().replace('<base href="/">','<base href="/andun/">')):source
  if(name.endsWith('.js')&&/Andun!2026|开发快捷登录|DEEPSEEK_API_KEY/.test(content.toString()))throw Error('Development bundle refused')
  const compressed=/\.(js|html|css|svg)$/.test(name)?await compress(content,{level:7}):undefined
  files.set('/'+name,{content,type,compressed})
@@ -27,9 +28,10 @@ async function preload(){
  const [assets,packed]=await Promise.all(['assets','packed'].map(dir=>readdir(path(dist,dir),{withFileTypes:true})))
  for(const f of assets)if(f.isFile()&&/^[\w.-]+-[\w-]+\.(?:js|css|wasm)$/.test(f.name))names.push('assets/'+f.name)
  for(const f of packed)if(f.isFile()&&/^(?:(?:plant|control|inspector)\.glb|(?:steel|floor)\.ktx2)$/.test(f.name))names.push('packed/'+f.name)
+ for(const dir of ['visual','visual/equip'])for(const file of await readdir(path(dist,dir)))if(/^[\w-]+\.webp$/.test(file))names.push(dir+'/'+file)
  await Promise.all(names.map(load))
  for(const page of ['student','teacher','admin']){
- const resources=[...files.get('/'+page+'.html')!.content.toString().matchAll(/(?:src|href)="\.?(\/[^"]+)"/g)]
+ const resources=[...files.get('/'+page+'.html')!.content.toString().replace('<base href="/andun/">','').matchAll(/(?:src|href)="\.?(\/[^"]+)"/g)]
  if(!resources.length||resources.some(x=>!files.has(x[1])))throw Error('Incomplete build')
  }
 }
@@ -44,7 +46,7 @@ async function media(req:IncomingMessage,res:ServerResponse,key:string){
  if(!record)return fail(res,404)
  const ticket=JSON.parse(record)
  const target=new URL(ticket.signed)
- if(method!==ticket.method||target.origin!==new URL(env.S3_ENDPOINT).origin||!target.pathname.startsWith('/'+env.S3_BUCKET+'/evidence/')||!/^\/[^/]+\/evidence\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg$/.test(target.pathname))return fail(res,403)
+ if(method!==ticket.method||target.origin!==new URL(env.S3_ENDPOINT).origin||!target.pathname.startsWith('/'+env.S3_BUCKET+'/')||!(/^\/[^/]+\/(evidence|staging)\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.jpg$/.test(target.pathname)||method==='GET'&&/^\/[^/]+\/knowledge\/[a-f0-9]{64}\.webp$/.test(target.pathname)))return fail(res,403)
  const init:RequestInit={method,redirect:'error',signal:AbortSignal.timeout(20000)}
  if(method==='PUT'){
  if(req.headers['content-type']!=='image/jpeg')return fail(res,415)
@@ -62,7 +64,7 @@ async function media(req:IncomingMessage,res:ServerResponse,key:string){
  if(!result.ok||Number(result.headers.get('content-length'))>maxImage){await result.body?.cancel();return fail(res,502,'图片存储请求失败')}
  if(method==='PUT'){await result.body?.cancel();res.writeHead(204).end();return}
  const data=Buffer.from(await result.arrayBuffer())
- res.writeHead(200,{'content-type':'image/jpeg','content-length':data.length}).end(data)
+ res.writeHead(200,{'content-type':target.pathname.endsWith('.webp')?'image/webp':'image/jpeg','content-length':data.length}).end(data)
 }
 const limits=new Map<string,number>()
 let windowStart=0
@@ -96,10 +98,11 @@ async function route(req:IncomingMessage,res:ServerResponse){
  res.setHeader('x-frame-options','DENY')
  res.setHeader('x-robots-tag','noindex, nofollow, noarchive')
  res.setHeader('permissions-policy','camera=(), microphone=(), geolocation=()')
- res.setHeader('content-security-policy',"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+ res.setHeader('content-security-policy',"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
  if(req.headers['sec-fetch-site']==='cross-site'&&!['GET','HEAD'].includes(req.method??''))return fail(res,403)
  if(name==='/'||name==='/index.html'){res.writeHead(302,{location:'./student.html'}).end();return}
- const file=files.get(name)
+ const page=name.match(/^\/(student|teacher|admin)\//)?.[1]
+ const file=files.get(name==='/login'?'/student.html':page?'/'+page+'.html':name)
  if(file){
  if(req.method!=='GET'&&req.method!=='HEAD')return fail(res,405)
  if(name.startsWith('/assets/'))res.setHeader('cache-control','public,max-age=31536000,immutable')
@@ -113,7 +116,7 @@ async function route(req:IncomingMessage,res:ServerResponse){
  if(!allow(req,name))return fail(res,429,'访问频繁，请稍后再试')
  if(/^\/media\/[0-9a-f-]{36}$/.test(name))return media(req,res,name.slice(7))
  if(!/^\/api\/(?:student|teacher|admin|auth)\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/.test(name))return fail(res,404)
- if(!['GET','POST','PATCH'].includes(req.method??''))return fail(res,405)
+ if(!['GET','POST','PATCH','DELETE'].includes(req.method??''))return fail(res,405)
  if(name.startsWith('/api/admin/eval-suite/'))return fail(res,403,'公网体验环境不开放本地评测及报告')
  if(req.method!=='GET'&&!/^application\/json(?:;|$)/i.test(req.headers['content-type']??''))return fail(res,415)
  app.routing(req,res)
